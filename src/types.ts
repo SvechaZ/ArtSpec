@@ -1,6 +1,7 @@
 export type ScreenId =
   | 'home'
   | 'search'
+  | 'express-search'
   | 'comparator'
   | 'confirm'
   | 'payment-qr'
@@ -33,6 +34,12 @@ export interface SearchCartState {
   substituteChoice: 'none' | 'saunders' | 'arches-separate';
   sortBy: 'recommended' | 'nearest' | 'latest';
   atelierExpanded: boolean;
+}
+
+export interface ExpressSelection {
+  saunders: boolean; // Saunders Waterford 300 GSM at Somjai (฿790)
+  brush: boolean; // พู่กันกลมขนกระรอก เบอร์ 8 at Somjai (฿450)
+  winsor: boolean; // สีน้ำ Winsor & Newton at Atelier Paperie (฿590)
 }
 
 export interface ReportRecord {

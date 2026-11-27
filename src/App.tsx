@@ -16,6 +16,7 @@ import {
 import { AccountScreen } from './screens/AccountScreen';
 import { ComparatorScreen } from './screens/ComparatorScreen';
 import { ConfirmOrderScreen } from './screens/ConfirmOrderScreen';
+import { ExpressSearchScreen } from './screens/ExpressSearchScreen';
 import { HomeScreen } from './screens/HomeScreen';
 import { MyReportsScreen } from './screens/MyReportsScreen';
 import { NotificationsScreen } from './screens/NotificationsScreen';
@@ -26,6 +27,7 @@ import { SearchResultsScreen } from './screens/SearchResultsScreen';
 import { TrackOrderScreen } from './screens/TrackOrderScreen';
 import {
   BottomNavTab,
+  ExpressSelection,
   NotificationItem,
   ReportRecord,
   ScreenId,
@@ -54,6 +56,9 @@ export function App() {
     sortBy: 'recommended',
     atelierExpanded: false,
   });
+
+  // Where the Confirm Order back button returns to (Search Results or Express Search)
+  const [confirmBackTo, setConfirmBackTo] = useState<ScreenId>('search');
 
   // Order & Payment state
   const [orderAmount, setOrderAmount] = useState<number>(1895);
@@ -175,7 +180,25 @@ export function App() {
       saundersSelected: false,
       archesSeparateSelected: true,
     }));
+    setConfirmBackTo('search');
     navigateWithLoading('confirm', 'กำลังจัดเส้นทางรวมส่ง...', 'กำลังจับคู่ไรเดอร์กล่องใหญ่ รอสักครู่');
+  };
+
+  const handleExpressCheckout = (selection: ExpressSelection) => {
+    setCart((prev) => ({
+      ...prev,
+      saundersSelected: selection.saunders,
+      brushSelected: selection.brush,
+      winsorSelected: selection.winsor,
+      hasChosenSubstitute: selection.saunders,
+      substituteChoice: selection.saunders ? 'saunders' : 'none',
+    }));
+    setConfirmBackTo('express-search');
+    navigateWithLoading(
+      'confirm',
+      'กำลังคำนวณเส้นทางรวมส่ง...',
+      'กำลังจับคู่ไรเดอร์กล่องใหญ่ รอสักครู่'
+    );
   };
 
   const handleConfirmOrder = (totalAmount: number) => {
@@ -257,13 +280,22 @@ export function App() {
                   navigateDirect('home');
                 }}
                 onGoToComparator={() => navigateDirect('comparator')}
-                onGoToConfirm={() =>
+                onGoToConfirm={() => {
+                  setConfirmBackTo('search');
                   navigateWithLoading(
                     'confirm',
                     'กำลังคำนวณเส้นทางรวมส่ง...',
                     'กำลังจับคู่ไรเดอร์กล่องใหญ่ รอสักครู่'
-                  )
-                }
+                  );
+                }}
+              />
+            )}
+
+            {screen === 'express-search' && (
+              <ExpressSearchScreen
+                onBack={() => navigateDirect('home')}
+                onCheckout={handleExpressCheckout}
+                onOutOfScope={() => setShowNotInTestRound(true)}
               />
             )}
 
@@ -281,7 +313,7 @@ export function App() {
             {screen === 'confirm' && (
               <ConfirmOrderScreen
                 cart={cart}
-                onBack={() => navigateDirect('search')}
+                onBack={() => navigateDirect(confirmBackTo)}
                 onConfirmOrder={handleConfirmOrder}
                 onZoomPhoto={(title, subtitle, imageSrc) =>
                   setZoomPhoto({ title, subtitle, imageSrc })

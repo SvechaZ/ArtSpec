@@ -31,6 +31,7 @@ export function HomeScreen({
   onOpenNotifications,
   unreadNotifCount,
   onOutOfScope,
+  onNavigate,
 }: HomeScreenProps) {
   const [specEmptyError, setSpecEmptyError] = useState(false);
 
@@ -503,7 +504,7 @@ export function HomeScreen({
               <div className="pt-[16px] w-full">
                 <button
                   type="button"
-                  onClick={onOutOfScope}
+                  onClick={() => onNavigate('express-search')}
                   className="bg-[#5c8eff] flex gap-[8px] h-[48px] items-center justify-center rounded-[8px] shadow-[0px_4px_6px_-1px_rgba(0,0,0,0.1),0px_2px_4px_-2px_rgba(0,0,0,0.1)] w-full cursor-pointer"
                 >
                   <span className="font-bold text-[16px] leading-[22px] text-white tracking-[-0.08px]">
