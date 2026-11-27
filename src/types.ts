@@ -42,6 +42,44 @@ export interface ExpressSelection {
   winsor: boolean; // สีน้ำ Winsor & Newton at Atelier Paperie (฿590)
 }
 
+// One source of the paper comparison: the substitute at the same shop, or the original brand at another shop
+export interface ComparatorSourceData {
+  recommendedName: string;
+  matchPct: string;
+  availability: string;
+  shelfUpdate: string;
+  recommendedImage: string;
+  shelfImage: string;
+  specRow1Requested: string;
+  specRow1Recommended: string;
+  specRow1Status: string;
+  specRow2Label: string;
+  specRow2Requested: string;
+  specRow2Recommended: string;
+  specRow2Status: string;
+  specRow2Tone: 'verified' | 'warning';
+  priceRequested: string;
+  priceRecommended: string;
+  deliveryTag: string;
+  deliveryTone: 'verified' | 'warning';
+  impactSummary: string;
+  impactTipTitle: string;
+  impactTipBody: string;
+}
+
+// Missing items 2-4 use a compact requested-vs-recommended card
+export interface CompactMissingItem {
+  id: string;
+  categoryTile: string;
+  requestedName: string;
+  summaryLine: string;
+  recommendedName: string;
+  matchPct: string;
+  availability: string;
+  rows: { label: string; requested: string; recommended: string }[];
+  note: string;
+}
+
 export interface ReportRecord {
   id: string;
   submittedAt: string;

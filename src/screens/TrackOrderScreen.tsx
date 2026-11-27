@@ -579,7 +579,7 @@ export function TrackOrderScreen({
                 </div>
                 {rating > 0 && (
                   <p className="text-[12px] font-semibold text-[#15803d]">
-                    ขอบคุณสำหรับคะแนน {rating} ดาว!
+                    ขอบคุณสำหรับคะแนน เราจะส่งให้ไรเดอร์และร้าน
                   </p>
                 )}
               </div>

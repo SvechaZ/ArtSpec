@@ -41,9 +41,9 @@ export function ConfirmOrderScreen({
     ...(isArchesSeparate
       ? [
           {
-            name: 'กระดาษสีน้ำ Arches 300 GSM Cold-Pressed (50×70 cm)',
+            name: 'กระดาษสีน้ำ Arches Aquarelle 300 GSM (50×70 cm)',
             price: 850,
-            tag: 'แยกส่งจากร้านอื่น (+ค่าส่ง ฿45)',
+            tag: 'แพ็กแผ่นเรียบกันพับ',
           },
         ]
       : []),

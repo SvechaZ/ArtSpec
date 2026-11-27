@@ -5,6 +5,7 @@ interface SearchResultsScreenProps {
   onUpdateCart: (patch: Partial<SearchCartState>) => void;
   onBackToSpecs: () => void;
   onGoToComparator: () => void;
+  onGoToExpress: () => void;
   onGoToConfirm: () => void;
 }
 
@@ -13,6 +14,7 @@ export function SearchResultsScreen({
   onUpdateCart,
   onBackToSpecs,
   onGoToComparator,
+  onGoToExpress,
   onGoToConfirm,
 }: SearchResultsScreenProps) {
   const saundersActive = cart.hasChosenSubstitute && cart.substituteChoice === 'saunders';
@@ -36,6 +38,7 @@ export function SearchResultsScreen({
   if (!cart.winsorSelected) missingSpecs.push('สีน้ำ');
 
   const all3Complete = missingSpecs.length === 0;
+  const cartEmpty = selectedItemsCount === 0;
 
   const shops = [
     {
@@ -428,6 +431,23 @@ export function SearchResultsScreen({
           </div>
         </header>
 
+        {/* Express-only switch (off). Turning it on opens Express Search */}
+        <button
+          type="button"
+          role="switch"
+          aria-checked={false}
+          onClick={onGoToExpress}
+          className="flex gap-[12px] h-[44px] items-center px-[16px] w-full text-left cursor-pointer"
+        >
+          <img alt="" className="h-[24px] w-[44px] shrink-0" src="/assets/11f62.svg" />
+          <span className="font-semibold text-[13px] leading-[20px] text-[#001637] whitespace-nowrap">
+            เฉพาะส่งด่วน
+          </span>
+          <span className="font-normal text-[12px] leading-[18px] text-[#5f5e5a] whitespace-nowrap">
+            · ถึงภายใน 30–60 นาที
+          </span>
+        </button>
+
         {/* Sort pills */}
         <div
           role="group"
@@ -480,7 +500,15 @@ export function SearchResultsScreen({
             เลือกแล้ว {selectedItemsCount} ชิ้น จาก {selectedShopsCount} ร้านค้า
           </p>
           <div className="flex flex-wrap gap-x-[6px] gap-y-[4px] items-center">
-            {all3Complete ? (
+            {cartEmpty ? (
+              <span
+                id="cart-error"
+                role="alert"
+                className="bg-[#fef2f2] px-[8px] py-[2px] rounded-full font-semibold text-[11px] leading-[17px] text-[#b91c1c] whitespace-nowrap"
+              >
+                เลือกอย่างน้อย 1 รายการ
+              </span>
+            ) : all3Complete ? (
               <span className="bg-[#f0fdf4] px-[8px] py-[2px] rounded-full font-semibold text-[11px] leading-[17px] text-[#15803d] whitespace-nowrap">
                 ครบ 3/3 สเปคโปรเจกต์
               </span>
@@ -495,7 +523,7 @@ export function SearchResultsScreen({
           </div>
         </div>
 
-        {!paperSelected ? (
+        {!saundersActive ? (
           <button
             type="button"
             aria-label="เลือกของทดแทนกระดาษก่อนสรุป"
@@ -510,10 +538,18 @@ export function SearchResultsScreen({
           <button
             type="button"
             aria-label={`สรุปรายการและรวมส่ง ${selectedItemsCount} ชิ้น จาก ${selectedShopsCount} ร้าน ยอดรวม ${totalPrice.toLocaleString('en-US')} บาท`}
-            onClick={onGoToConfirm}
-            className="bg-[#002766] flex h-[48px] items-center justify-center px-[16px] rounded-[8px] shrink-0 cursor-pointer"
+            aria-disabled={cartEmpty}
+            aria-describedby={cartEmpty ? 'cart-error' : undefined}
+            onClick={cartEmpty ? undefined : onGoToConfirm}
+            className={`flex h-[48px] items-center justify-center px-[16px] rounded-[8px] shrink-0 ${
+              cartEmpty ? 'bg-[#ebeef7] cursor-not-allowed' : 'bg-[#002766] cursor-pointer'
+            }`}
           >
-            <span className="font-bold text-[13px] leading-[20px] text-white whitespace-nowrap">
+            <span
+              className={`font-bold text-[13px] leading-[20px] whitespace-nowrap ${
+                cartEmpty ? 'text-[#5f5e5a]' : 'text-white'
+              }`}
+            >
               สรุปรายการและรวมส่ง →
             </span>
           </button>

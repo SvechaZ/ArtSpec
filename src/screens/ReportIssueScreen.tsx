@@ -166,7 +166,7 @@ export function ReportIssueScreen({ onBack, onSubmitReport }: ReportIssueScreenP
               >
                 <img alt="" className="size-[18px] shrink-0" src="/assets/2e088.svg" />
                 <p className="font-semibold text-[12px] text-[#b91c1c]">
-                  กรุณาเลือกรายการที่มีปัญหาอย่างน้อย 1 รายการ
+                  เลือกอย่างน้อย 1 รายการที่มีปัญหา
                 </p>
               </div>
             )}

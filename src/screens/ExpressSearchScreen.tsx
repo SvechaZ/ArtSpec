@@ -3,14 +3,35 @@ import { ExpressSelection } from '../types';
 
 interface ExpressSearchScreenProps {
   onBack: () => void;
+  onTurnOffExpress: () => void;
   onCheckout: (selection: ExpressSelection) => void;
   onOutOfScope: () => void;
 }
 
 // Figures from the Figma "Express Search — ส่งด่วนพิเศษ" frame.
-const SOMJAI = { etaMin: 18, fee: 35, updatedMin: 18 };
-const ATELIER = { etaMin: 28, fee: 30, updatedMin: 25 };
-const SINGLE_STORE = { etaMin: 38, fee: 55, updatedMin: 40, total: 1780 };
+const SOMJAI = { etaMin: 18, fee: 35, updatedAgo: '18 นาทีที่แล้ว' };
+const ATELIER = { etaMin: 28, fee: 30, updatedAgo: '25 นาทีที่แล้ว' };
+// Single-store options arrive later than the relay. A store shows when its ETA fits the chosen window.
+const SINGLE_STORES = [
+  {
+    id: 'ladprao',
+    name: 'ร้านศิลปะลาดพร้าว',
+    distanceKm: '3.4',
+    updatedAgo: '40 นาทีที่แล้ว',
+    etaMin: 38,
+    fee: 55,
+    total: 1780,
+  },
+  {
+    id: 'ratchada',
+    name: 'อาร์ตคอร์เนอร์ รัชดา',
+    distanceKm: '5.1',
+    updatedAgo: '1 ชม. ที่แล้ว',
+    etaMin: 52,
+    fee: 60,
+    total: 1720,
+  },
+];
 const PRICES = { saunders: 790, brush: 450, winsor: 590 };
 const WINDOW_OPTIONS = [30, 45, 60] as const;
 
@@ -100,7 +121,7 @@ function ItemRow({
 interface ShopCardHeaderProps {
   name: string;
   distanceKm: string;
-  updatedMin: number;
+  updatedAgo: string;
   etaMin: number;
   fee: number;
   matchLabel: string;
@@ -110,7 +131,7 @@ interface ShopCardHeaderProps {
 function ShopCardHeader({
   name,
   distanceKm,
-  updatedMin,
+  updatedAgo,
   etaMin,
   fee,
   matchLabel,
@@ -127,7 +148,7 @@ function ShopCardHeader({
       <div className="flex gap-[6px] items-center">
         <img alt="" className="size-[8px]" src="/assets/f7a0e.svg" />
         <p className="font-semibold text-[12px] leading-[18px] text-[#15803d]">
-          {`เชลฟ์จริงอัปเดต ${updatedMin} นาทีที่แล้ว`}
+          {`เชลฟ์จริงอัปเดต ${updatedAgo}`}
         </p>
       </div>
       <div className="flex flex-wrap gap-[6px]">
@@ -154,6 +175,7 @@ function ShopCardHeader({
 
 export function ExpressSearchScreen({
   onBack,
+  onTurnOffExpress,
   onCheckout,
   onOutOfScope,
 }: ExpressSearchScreenProps) {
@@ -186,8 +208,7 @@ export function ExpressSearchScreen({
   if (!selection.brush) missingSpecs.push('พู่กัน');
   if (!selection.winsor) missingSpecs.push('สีน้ำ');
 
-  // The single-store option arrives later than the relay, so a shorter window hides it.
-  const showSingleStore = windowMin >= SINGLE_STORE.etaMin;
+  const visibleSingleStores = SINGLE_STORES.filter((store) => store.etaMin <= windowMin);
 
   return (
     <div className="bg-[#f9f9ff] min-h-full flex flex-col justify-between">
@@ -226,7 +247,7 @@ export function ExpressSearchScreen({
           type="button"
           role="switch"
           aria-checked={true}
-          onClick={onOutOfScope}
+          onClick={onTurnOffExpress}
           className="flex gap-[12px] h-[44px] items-center px-[16px] w-full text-left cursor-pointer"
         >
           <img alt="" className="h-[24px] w-[44px] shrink-0" src="/assets/8d74c.svg" />
@@ -281,7 +302,7 @@ export function ExpressSearchScreen({
             <ShopCardHeader
               name="ร้านสมใจ สาขาประชาอุทิศ"
               distanceKm="1.2"
-              updatedMin={SOMJAI.updatedMin}
+              updatedAgo={SOMJAI.updatedAgo}
               etaMin={SOMJAI.etaMin}
               fee={SOMJAI.fee}
               matchLabel="มีครบ 2/3 รายการ"
@@ -315,7 +336,7 @@ export function ExpressSearchScreen({
             <ShopCardHeader
               name="Atelier Paperie & Fine Supplies"
               distanceKm="2.8"
-              updatedMin={ATELIER.updatedMin}
+              updatedAgo={ATELIER.updatedAgo}
               etaMin={ATELIER.etaMin}
               fee={ATELIER.fee}
               matchLabel="มีครบ 1/3 รายการ"
@@ -335,36 +356,41 @@ export function ExpressSearchScreen({
           </article>
 
           {/* Single-store alternative */}
-          {showSingleStore && (
+          {visibleSingleStores.length > 0 && (
             <>
               <p className="font-bold text-[13px] leading-[16px] text-[#001637]">
                 ตัวเลือกร้านเดียว (ส่งช้ากว่า ไม่ต้องรวมส่ง)
               </p>
-              <article className="bg-white border border-[#dde1ec] drop-shadow-[0px_2px_6px_rgba(23,43,77,0.06)] flex flex-col rounded-[12px] w-full">
-                <ShopCardHeader
-                  name="ร้านศิลปะลาดพร้าว"
-                  distanceKm="3.4"
-                  updatedMin={SINGLE_STORE.updatedMin}
-                  etaMin={SINGLE_STORE.etaMin}
-                  fee={SINGLE_STORE.fee}
-                  matchLabel="มีครบ 3/3 รายการ"
-                />
-                <div className="flex flex-col gap-[12px] pb-[16px] px-[16px]">
-                  <p className="font-semibold text-[13px] leading-[16px] text-[#001637]">
-                    {`ครบ 3 ชิ้นในร้านเดียว: กระดาษ Saunders · พู่กัน เบอร์ 8 · สีน้ำ Winsor & Newton ไม่ต้องรวมส่งหลายร้าน · รวม ฿${SINGLE_STORE.total.toLocaleString('en-US')}`}
-                  </p>
-                  <button
-                    type="button"
-                    aria-label="สั่งร้านนี้ร้านเดียว"
-                    onClick={onOutOfScope}
-                    className="bg-white border-[1.5px] border-[#6b7385] flex h-[44px] items-center justify-center rounded-full w-full cursor-pointer"
-                  >
-                    <span className="font-semibold text-[13px] leading-[20px] text-[#001637] whitespace-nowrap">
-                      สลับมาสั่งร้านนี้ร้านเดียว
-                    </span>
-                  </button>
-                </div>
-              </article>
+              {visibleSingleStores.map((store) => (
+                <article
+                  key={store.id}
+                  className="bg-white border border-[#dde1ec] drop-shadow-[0px_2px_6px_rgba(23,43,77,0.06)] flex flex-col rounded-[12px] w-full"
+                >
+                  <ShopCardHeader
+                    name={store.name}
+                    distanceKm={store.distanceKm}
+                    updatedAgo={store.updatedAgo}
+                    etaMin={store.etaMin}
+                    fee={store.fee}
+                    matchLabel="มีครบ 3/3 รายการ"
+                  />
+                  <div className="flex flex-col gap-[12px] pb-[16px] px-[16px]">
+                    <p className="font-semibold text-[13px] leading-[16px] text-[#001637]">
+                      {`ครบ 3 ชิ้นในร้านเดียว: กระดาษ Saunders · พู่กัน เบอร์ 8 · สีน้ำ Winsor & Newton ไม่ต้องรวมส่งหลายร้าน · รวม ฿${store.total.toLocaleString('en-US')}`}
+                    </p>
+                    <button
+                      type="button"
+                      aria-label="สั่งร้านนี้ร้านเดียว"
+                      onClick={onOutOfScope}
+                      className="bg-white border-[1.5px] border-[#6b7385] flex h-[44px] items-center justify-center rounded-full w-full cursor-pointer"
+                    >
+                      <span className="font-semibold text-[13px] leading-[20px] text-[#001637] whitespace-nowrap">
+                        สลับมาสั่งร้านนี้ร้านเดียว
+                      </span>
+                    </button>
+                  </div>
+                </article>
+              ))}
             </>
           )}
         </div>

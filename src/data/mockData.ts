@@ -1,4 +1,10 @@
-import { NotificationItem, ReportRecord, SpecChip } from '../types';
+import {
+  CompactMissingItem,
+  ComparatorSourceData,
+  NotificationItem,
+  ReportRecord,
+  SpecChip,
+} from '../types';
 
 export const SAMPLE_PROJECT_PROMPT =
   'วาดสีน้ำแนว Landscape บนเฟรมขนาด 50×70 ซม. เน้นเทคนิคเปียกบนเปียก';
@@ -42,16 +48,29 @@ export const AI_SUGGESTED_SPECS = [
   'จานผสมสีเซรามิก',
 ];
 
-export const COMPARATOR_MISSING_ITEMS = [
-  {
-    id: 'paper',
-    categoryTile: 'กระดาษ',
-    requestedName: 'Arches Aquarelle 300 GSM Cold-Pressed',
-    summaryLine: 'AI แนะนำ: Saunders Waterford · ตรงสเปค 92% · ฿790',
+// Missing item 1 (paper): full comparison table with two sources.
+// `substitute` = tab 1 (same shop), `original` = tab 2 (original brand at another shop).
+export const COMPARATOR_PAPER_ITEM: {
+  id: string;
+  categoryTile: string;
+  requestedName: string;
+  summaryLine: string;
+  requestedImage: string;
+  substitute: ComparatorSourceData;
+  original: ComparatorSourceData;
+} = {
+  id: 'paper',
+  categoryTile: 'กระดาษ',
+  requestedName: 'Arches Aquarelle 300 GSM Cold-Pressed',
+  summaryLine: 'AI แนะนำ: Saunders Waterford · ตรงสเปค 92% · ฿790',
+  requestedImage: '/assets/5f0c5.png',
+  substitute: {
     recommendedName: 'Saunders Waterford 300 GSM Cold-Pressed',
     matchPct: 'ตรงสเปค 92%',
     availability: 'มีของที่ร้านสมใจ · เหลือ 3 เล่ม',
     shelfUpdate: 'เชลฟ์จริงอัปเดต 18 นาทีที่แล้ว · ซีลสมบูรณ์',
+    recommendedImage: '/assets/37e51.png',
+    shelfImage: '/assets/37e51.png',
     specRow1Requested: '300 GSM · Cold-Pressed',
     specRow1Recommended: '300 GSM · Cold-Pressed',
     specRow1Status: 'ตรงสเปคบังคับ',
@@ -59,58 +78,90 @@ export const COMPARATOR_MISSING_ITEMS = [
     specRow2Requested: '100% Cotton · Gelatin',
     specRow2Recommended: '100% Cotton · Internal Sizing',
     specRow2Status: 'ต่างเล็กน้อย',
+    specRow2Tone: 'warning',
     priceRequested: '฿850',
     priceRecommended: '฿790',
     deliveryTag: 'ส่งรวมออเดอร์เดิม ฿0 ค่าส่งเพิ่ม',
+    deliveryTone: 'verified',
     impactSummary:
       'เนื้อกระดาษยี่ห้อนี้ซับน้ำช้ากว่าตัวเดิม 15% เหมาะกับงานลงสีทับหลายชั้น แต่สีจะดรอปลงเล็กน้อยเมื่อแห้ง',
     impactTipTitle: 'ผลต่อเทคนิคเปียกบนเปียก',
     impactTipBody:
       'เกลี่ยเม็ดสีได้นานขึ้นและควบคุมขอบฟุ้งง่าย แนะนำให้ผสมสีเข้มขึ้นประมาณ 10% ตอนเปียกเพื่อชดเชยสีที่ดรอปตอนแห้ง',
-    requestedImage: '/assets/5f0c5.png',
-    recommendedImage: '/assets/37e51.png',
   },
+  original: {
+    recommendedName: 'Arches Aquarelle 300 GSM Cold-Pressed',
+    matchPct: 'ตรงสเปค 100%',
+    availability: 'มีของที่ Atelier Paperie · +2.8 กม.',
+    shelfUpdate: 'เชลฟ์จริงอัปเดต 45 นาทีที่แล้ว · ซีลสมบูรณ์',
+    recommendedImage: '/assets/5f0c5.png',
+    shelfImage: '/assets/37e51.png',
+    specRow1Requested: '300 GSM · Cold-Pressed',
+    specRow1Recommended: '300 GSM · Cold-Pressed',
+    specRow1Status: 'ตรงสเปคบังคับ',
+    specRow2Label: 'เนื้อกระดาษ',
+    specRow2Requested: '100% Cotton · Gelatin',
+    specRow2Recommended: '100% Cotton · Gelatin',
+    specRow2Status: 'ตรงสเปคเดิม',
+    specRow2Tone: 'verified',
+    priceRequested: '฿850',
+    priceRecommended: '฿850',
+    deliveryTag: '+ ค่าส่งแยก ฿45 (รอบส่งที่ 2)',
+    deliveryTone: 'warning',
+    impactSummary:
+      'Arches Aquarelle ตรงสเปคเดิม 100% ไม่ต้องปรับเทคนิคเปียกบนเปียก แต่ต้องรับของจากอีกร้าน (+2.8 กม.) และมีค่าส่งแยก ฿45',
+    impactTipTitle: 'ผลต่อเทคนิคเปียกบนเปียก',
+    impactTipBody:
+      'ใช้สัดส่วนน้ำและสีแบบเดิมได้เลย ไม่ต้องผสมสีเข้มขึ้น แต่ของจะมาถึงช้ากว่าประมาณ 15 นาทีเพราะต้องแวะอีกร้าน',
+  },
+};
+
+// Missing items 2-4: compact requested-vs-recommended cards
+export const COMPARATOR_COMPACT_ITEMS: CompactMissingItem[] = [
   {
     id: 'brush',
     categoryTile: 'พู่กัน',
     requestedName: 'พู่กันกลมขนกระรอก เบอร์ 8',
     summaryLine: 'AI แนะนำ: ขนผสม Squirrel-Mix · ตรงสเปค 90% · ฿380',
-    recommendedName: 'พู่กันกลม Squirrel-Mix เบอร์ 8',
+    recommendedName: 'พู่กันกลมขนผสม Squirrel-Mix เบอร์ 8',
     matchPct: 'ตรงสเปค 90%',
     availability: 'มีของที่ร้านสมใจ · เหลือ 5 ด้าม',
-    shelfUpdate: 'เชลฟ์จริงอัปเดต 18 นาทีที่แล้ว · ปลายพู่กันสมบูรณ์',
-    specRow1Requested: 'เบอร์ 8 · ขนกระรอกแท้',
-    specRow1Recommended: 'เบอร์ 8 · ขนกระรอกผสมสังเคราะห์',
-    specRow1Status: 'ตรงสเปคบังคับ',
-    specRow2Label: 'การอุ้มน้ำ',
-    specRow2Requested: 'อุ้มน้ำสูงมาก (100%)',
-    specRow2Recommended: 'อุ้มน้ำสูง · ดีดตัวไวกว่า (+15%)',
-    specRow2Status: 'ต่างเล็กน้อย',
-    priceRequested: '฿450',
-    priceRecommended: '฿380',
-    deliveryTag: 'ส่งรวมออเดอร์เดิม ฿0 ค่าส่งเพิ่ม',
-    impactSummary:
-      'ขนผสม Squirrel-Mix อุ้มน้ำได้ใกล้เคียงขนกระรอกแท้ แต่สปริงปลายพู่กันดีกว่า เหมาะกับการเก็บรายละเอียดขอบก้อนเมฆและต้นไม้',
-    impactTipTitle: 'ผลต่อเทคนิคเปียกบนเปียก',
-    impactTipBody:
-      'คุมจังหวะปล่อยน้ำลงบนกระดาษเปียกได้แม่นยำขึ้น ลดโอกาสเกิดดอกกะหล่ำ (Backrun) จากน้ำเกิน',
-    requestedImage: '/assets/37e51.png',
-    recommendedImage: '/assets/37e51.png',
+    rows: [
+      { label: 'วัสดุขน', requested: 'ขนกระรอกแท้', recommended: 'ขนผสมกระรอก+สังเคราะห์' },
+      { label: 'การอุ้มน้ำ', requested: 'สูงมาก', recommended: 'สูง (ต่ากว่า ~10%)' },
+      { label: 'ราคา', requested: '฿450', recommended: '฿380' },
+    ],
+    note: 'หัวพู่กันคงรูปในงานล้างสีกว้าง แต่ปลายจะหยาบกว่าเล็กน้อย ผลกระทบต่องานน้อย',
   },
-];
-
-export const EXTRA_MISSING_ITEMS = [
+  {
+    id: 'paint',
+    categoryTile: 'สีน้ำ',
+    requestedName: 'สีน้ำ Winsor & Newton เกรด Artist 14 ml',
+    summaryLine: 'AI แนะนำ: สีน้ำเกรด Artist ยี่ห้ออื่น · ตรงสเปค 86% · ฿540',
+    recommendedName: 'สีน้ำเกรด Artist 14 ml (ชุดเทียบสีเดียวกัน)',
+    matchPct: 'ตรงสเปค 86%',
+    availability: 'มีของที่ร้านสมใจ · เหลือ 8 หลอด',
+    rows: [
+      { label: 'เกรดเม็ดสี', requested: 'Artist', recommended: 'Artist' },
+      { label: 'ความทนแสง', requested: 'I (ทนมาก)', recommended: 'I–II' },
+      { label: 'ราคา', requested: '฿590', recommended: '฿540' },
+    ],
+    note: 'สีออกทางเดียวกันแต่ทนแสงต่ากว่าเล็กน้อย ไม่กระทบงานที่ไม่ตากแดดจัด',
+  },
   {
     id: 'tape',
     categoryTile: 'เทป',
-    requestedName: 'เทปกาวขึงกระดาษ Gummed Tape 2 นิ้ว',
-    summaryLine: 'AI แนะนำ: เทปผ้ากระดาษ Acid-Free · ตรงสเปค 88% · ฿145',
-  },
-  {
-    id: 'palette',
-    categoryTile: 'จานสี',
-    requestedName: 'จานผสมสีพอร์ซเลน 12 หลุม',
-    summaryLine: 'AI แนะนำ: จานเซรามิกเคลือบด้าน 10 หลุม · ตรงสเปค 85% · ฿290',
+    requestedName: 'เทปกาวกันซึมกระดาษ 24 มม.',
+    summaryLine: 'AI แนะนำ: เทปกาวกระดาษ Low-tack · ตรงสเปค 94% · ฿95',
+    recommendedName: 'เทปกาวกระดาษ Low-tack 24 มม.',
+    matchPct: 'ตรงสเปค 94%',
+    availability: 'มีของที่ร้านสมใจ · เหลือ 12 ม้วน',
+    rows: [
+      { label: 'ความเหนียว', requested: 'กาวปานกลาง', recommended: 'กาวปานกลาง' },
+      { label: 'กันซึม', requested: 'ดี', recommended: 'ดี (ในงาน ≤ 24 ชม.)' },
+      { label: 'ราคา', requested: '฿110', recommended: '฿95' },
+    ],
+    note: 'ลอกง่ายกว่าเทปเดิม เหมาะกับกระดาษสีน้ำผิวหยาบที่เปียกบนเปียก',
   },
 ];
 

@@ -465,7 +465,7 @@ export function HomeScreen({
 
               <div className="pt-[15px] flex flex-col gap-[4px] w-full">
                 <h2 className="font-bold text-[22px] leading-[27.5px] tracking-[-0.33px] text-white">
-                  {isAiOpen ? 'Deadline SOS ด่วนพิเศษ' : 'ส่งด่วนพิเศษ'}
+                  ส่งด่วนพิเศษ
                 </h2>
                 {isAiOpen && (
                   <p className="font-normal text-[12px] leading-[18px] tracking-[0.12px] text-[#8093bb]">

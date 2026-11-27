@@ -280,6 +280,7 @@ export function App() {
                   navigateDirect('home');
                 }}
                 onGoToComparator={() => navigateDirect('comparator')}
+                onGoToExpress={() => navigateDirect('express-search')}
                 onGoToConfirm={() => {
                   setConfirmBackTo('search');
                   navigateWithLoading(
@@ -294,6 +295,7 @@ export function App() {
             {screen === 'express-search' && (
               <ExpressSearchScreen
                 onBack={() => navigateDirect('home')}
+                onTurnOffExpress={() => navigateDirect('search')}
                 onCheckout={handleExpressCheckout}
                 onOutOfScope={() => setShowNotInTestRound(true)}
               />
@@ -307,6 +309,7 @@ export function App() {
                 onZoomPhoto={(title, subtitle, imageSrc) =>
                   setZoomPhoto({ title, subtitle, imageSrc })
                 }
+                onOutOfScope={() => setShowNotInTestRound(true)}
               />
             )}
 
