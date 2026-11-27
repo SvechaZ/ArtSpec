@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+:root {
+  --color-bg-canvas: #f9f9ff;
+  --color-bg-surface: #ffffff;
+  --color-bg-tint: #f1f3fd;
+  --color-bg-tile: #ebeef7;
+  --color-text-primary: #001637;
+  --color-text-secondary: #5f5e5a;
+  --color-text-on-accent: #ffffff;
+  --color-accent-primary: #001637;
+  --color-action-default: #002766;
+  --color-action-disabled: #ebeef7;
+  --color-text-disabled: #75777f;
+  --color-border-subtle: #dde1ec;
+  --color-border-strong: #6b7385;
+  --color-focus-ring: #2a62e8;
+  --color-status-verified: #15803d;
+  --color-status-verified-bg: #f0fdf4;
+  --color-status-warning: #b45309;
+  --color-status-warning-bg: #fffbeb;
+  --color-status-error: #b91c1c;
+  --color-status-error-bg: #fef2f2;
+  --color-accent-amber: #f59e0b;
+  --color-navy-800: #172b4d;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #e9ecf5;
+  color: var(--color-text-primary);
+  font-family: "Plus Jakarta Sans", "Noto Sans Thai", -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes shimmerPulse {
+  0%, 100% {
+    opacity: 0.65;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes skeletonDim {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@keyframes paintDip {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes celebratePop {
+  0% {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fadeSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-spin-loader {
+  animation: spinSlow 0.9s linear infinite;
+}
+
+.animate-shimmer {
+  animation: shimmerPulse 1.1s ease-in-out infinite;
+}
+
+.animate-skeleton-pulse {
+  animation: skeletonDim 0.8s ease-in-out infinite;
+}
+
+.animate-paint-dip {
+  animation: paintDip 1.1s ease-in-out infinite;
+}
+
+.animate-celebrate-pop {
+  animation: celebratePop 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 0.35s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-spin-loader,
+  .animate-shimmer,
+  .animate-skeleton-pulse,
+  .animate-paint-dip,
+  .animate-celebrate-pop,
+  .animate-fade-up {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Hide scrollbars inside horizontal chip strips while preserving scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

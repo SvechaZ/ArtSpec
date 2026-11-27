@@ -1,0 +1,61 @@
+export type ScreenId =
+  | 'home'
+  | 'search'
+  | 'comparator'
+  | 'confirm'
+  | 'payment-qr'
+  | 'payment-complete'
+  | 'track'
+  | 'report-issue'
+  | 'account'
+  | 'my-reports'
+  | 'notifications';
+
+export type BottomNavTab = 'Home' | 'Search' | 'Requests' | 'Account';
+
+export type SpecRequirement = 'must-have' | 'flexible';
+
+export interface SpecChip {
+  id: string;
+  group: 'ขนาดเฟรม / กระดาษ' | 'ประเภทสี' | 'เพิ่มเอง';
+  label: string;
+  requirement: SpecRequirement;
+  isCustom?: boolean;
+}
+
+export interface SearchCartState {
+  // Items checked in Search Results
+  saundersSelected: boolean; // Saunders Waterford 300 GSM at Somjai (฿790) - unlocked after choosing substitute
+  archesSeparateSelected: boolean; // Arches 300 GSM separate at Atelier Paperie (฿850 + ฿45 delivery)
+  brushSelected: boolean; // พู่กันกลมขนกระรอก เบอร์ 8 at Somjai (฿450)
+  winsorSelected: boolean; // สีน้ำ Winsor & Newton at Atelier Paperie (฿590)
+  hasChosenSubstitute: boolean;
+  substituteChoice: 'none' | 'saunders' | 'arches-separate';
+  sortBy: 'recommended' | 'nearest' | 'latest';
+  atelierExpanded: boolean;
+}
+
+export interface ReportRecord {
+  id: string;
+  submittedAt: string;
+  statusLabel: string;
+  items: string[];
+  issueType: string;
+  resolution: string;
+  details: string;
+  hasPhoto: boolean;
+  orderRef: string;
+}
+
+export interface NotificationItem {
+  id: string;
+  group: 'วันนี้' | 'เมื่อวาน';
+  category: 'คำสั่งซื้อ' | 'AI และสเปค' | 'ร้านค้า';
+  title: string;
+  subtitle: string;
+  time: string;
+  unread: boolean;
+  iconType: 'check' | 'bike' | 'box' | 'pay' | 'spark' | 'store';
+  highlighted?: 'green' | 'tint';
+  targetScreen?: ScreenId;
+}

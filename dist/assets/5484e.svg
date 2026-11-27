@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="96" height="105.106" viewBox="0 0 96 105.106" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="ArtSpec/Paint loader">
+<path id="Bucket handle" d="M24 62.6058C24 36.6058 72 36.6058 72 62.6058" stroke-width="2" stroke-linecap="round" stroke="#6B7385"/>
+<g id="Brush">
+<rect id="Handle" x="42.8978" y="2.32937" width="6" height="22" rx="3" transform="rotate(-15 42.8978 2.32937)" fill="#B45309"/>
+<rect id="Ferrule" x="47.3671" y="22.8726" width="8" height="6" rx="1" transform="rotate(-15 47.3671 22.8726)" fill="#6B7385"/>
+<path id="Bristles" d="M47.954 28.927L57.6133 26.3388L58.9074 31.1684C59.9427 35.0322 56.1483 40.19 56.1483 40.19C56.1483 40.19 50.2834 37.6203 49.2481 33.7566L47.954 28.927Z" fill="#5F5E5A"/>
+<circle id="Paint tip" opacity="0" cx="55.113" cy="36.3262" r="4" fill="#2A62E8"/>
+</g>
+<ellipse id="Paint drop" opacity="0" cx="48" cy="65.1058" rx="3" ry="4" fill="#2A62E8"/>
+<path id="Bucket body" d="M24 63.1058H72V91.1058C72 95.5241 68.4183 99.1058 64 99.1058H32C27.5817 99.1058 24 95.5241 24 91.1058V63.1058Z" fill="#001637"/>
+<rect id="Bucket label" x="24" y="73.1058" width="48" height="8" fill="#F59E0B"/>
+<rect id="Bucket rim" x="21" y="56.1058" width="54" height="8" rx="3" fill="white" stroke-width="2" stroke="#001637"/>
+<ellipse id="Paint surface" cx="48" cy="61.1058" rx="21" ry="3" fill="#2A62E8"/>
+</g>
+</svg>
