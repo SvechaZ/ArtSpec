@@ -18,12 +18,12 @@ export function TrackOrderScreen({
   const [orderExpanded, setOrderExpanded] = useState(false);
   const [rating, setRating] = useState<number>(0);
 
-  // User requested faster ~2s auto-transition from active -> delivered, plus manual trigger button
+  // Switch from active to delivered after 6 s (Figma annotation)
   useEffect(() => {
     if (delivered) return;
     const timer = window.setTimeout(() => {
       onMarkDelivered();
-    }, 2000);
+    }, 6000);
     return () => window.clearTimeout(timer);
   }, [delivered, onMarkDelivered]);
 
@@ -37,7 +37,7 @@ export function TrackOrderScreen({
               type="button"
               aria-label="กลับหน้าหลัก"
               onClick={onBackHome}
-              className="flex gap-[8px] h-[44px] items-center cursor-pointer"
+              className="flex gap-[8px] h-[44px] items-center w-[150px] cursor-pointer"
             >
               <img
                 alt=""
@@ -117,27 +117,27 @@ export function TrackOrderScreen({
             {/* Roads */}
             <img
               alt=""
-              className="absolute h-[50px] left-[-1px] top-[119px] w-[180px]"
+              className="absolute h-[60px] left-[-6px] top-[114px] w-[190px]"
               src="/assets/72af5.svg"
             />
             <img
               alt=""
-              className="absolute h-[180px] left-[69px] top-[-1px] w-[8px]"
+              className="absolute h-[188px] left-[65px] top-[-5px] w-[8px]"
               src="/assets/313b7.svg"
             />
             <img
               alt=""
-              className="absolute h-[8px] left-[-1px] top-[35px] w-[358px]"
+              className="absolute h-[8px] left-[-5px] top-[35px] w-[366px]"
               src="/assets/cc919.svg"
             />
             <img
               alt=""
-              className="absolute h-[180px] left-[229px] top-[-1px] w-[10px]"
+              className="absolute h-[190px] left-[224px] top-[-6px] w-[10px]"
               src="/assets/2fe32.svg"
             />
             <img
               alt=""
-              className="absolute h-[90px] left-[149px] top-[59px] w-[208px]"
+              className="absolute h-[98px] left-[145px] top-[55px] w-[216px]"
               src="/assets/baa62.svg"
             />
 
@@ -192,24 +192,24 @@ export function TrackOrderScreen({
             )}
 
             {/* Labels */}
-            <div className="absolute bg-white border border-[#6b7385] left-[59px] px-[8px] py-[3px] rounded-full top-[149px]">
+            <div className="absolute bg-white border border-[#6b7385] left-[59px] flex items-center px-[8px] py-[3px] rounded-full top-[149px]">
               <span className="font-semibold text-[10px] leading-[15px] text-[#001637] whitespace-nowrap">
                 ร้านที่ 1: ร้านสมใจ
               </span>
             </div>
-            <div className="absolute bg-white border border-[#6b7385] left-[99px] px-[8px] py-[3px] rounded-full top-[43px]">
+            <div className="absolute bg-white border border-[#6b7385] left-[99px] flex items-center px-[8px] py-[3px] rounded-full top-[43px]">
               <span className="font-semibold text-[10px] leading-[15px] text-[#001637] whitespace-nowrap">
                 ร้านที่ 2: Atelier Paperie
               </span>
             </div>
             {!delivered && (
-              <div className="absolute bg-white border border-[#6b7385] left-[225px] px-[8px] py-[3px] rounded-full top-[123px]">
+              <div className="absolute bg-white border border-[#6b7385] left-[225px] flex items-center px-[8px] py-[3px] rounded-full top-[123px]">
                 <span className="font-semibold text-[10px] leading-[15px] text-[#001637] whitespace-nowrap">
                   ไรเดอร์
                 </span>
               </div>
             )}
-            <div className="absolute bg-white border border-[#6b7385] left-[223px] px-[8px] py-[3px] rounded-full top-[11px]">
+            <div className="absolute bg-white border border-[#6b7385] left-[223px] flex items-center px-[8px] py-[3px] rounded-full top-[11px]">
               <span className="font-semibold text-[10px] leading-[15px] text-[#001637] whitespace-nowrap">
                 จุดส่ง: สตูดิโอ มจธ.
               </span>
@@ -286,14 +286,14 @@ export function TrackOrderScreen({
                     ร้านสมใจ สาขาประชาอุทิศ · 17:12 น.
                   </p>
                   {!delivered && (
-                    <div className="bg-[#f0fdf4] flex gap-[8px] items-center p-[8px] rounded-[8px] mt-[2px]">
+                    <div className="bg-[#f0fdf4] flex gap-[8px] items-center p-[8px] rounded-[8px]">
                       <img
                         alt="ภาพตรวจเช็ก"
                         className="rounded-[8px] size-[48px] object-cover shrink-0"
                         src="/assets/5f0c5.png"
                       />
                       <div className="flex gap-[6px] items-start flex-1">
-                        <img alt="" className="size-[14px] mt-[2px] shrink-0" src="/assets/868f8.svg" />
+                        <img alt="" className="size-[14px] shrink-0" src="/assets/868f8.svg" />
                         <p className="font-semibold text-[11px] leading-[17px] text-[#15803d]">
                           ตรวจเช็กกระดาษ 300 GSM ตรงสเปค · แพ็กแผ่นเรียบกันพับ
                         </p>
@@ -322,14 +322,14 @@ export function TrackOrderScreen({
                     Atelier Paperie & Fine Supplies · 17:24 น.
                   </p>
                   {!delivered && (
-                    <div className="bg-[#f0fdf4] flex gap-[8px] items-center p-[8px] rounded-[8px] mt-[2px]">
+                    <div className="bg-[#f0fdf4] flex gap-[8px] items-center p-[8px] rounded-[8px]">
                       <img
                         alt="ภาพตรวจเช็ก"
                         className="rounded-[8px] size-[48px] object-cover grayscale shrink-0"
                         src="/assets/cdaad.png"
                       />
                       <div className="flex gap-[6px] items-start flex-1">
-                        <img alt="" className="size-[14px] mt-[2px] shrink-0" src="/assets/868f8.svg" />
+                        <img alt="" className="size-[14px] shrink-0" src="/assets/868f8.svg" />
                         <p className="font-semibold text-[11px] leading-[17px] text-[#15803d]">
                           สีน้ำ 14ml ซีลกันรั่ว · ห่อบับเบิลกันกระแทกเรียบร้อย
                         </p>
@@ -414,14 +414,14 @@ export function TrackOrderScreen({
                       : 'ถ่ายรูปยืนยันสภาพพัสดุเมื่อถึงมือคุณ'}
                   </p>
                   {delivered && (
-                    <div className="bg-[#f0fdf4] flex gap-[8px] items-center p-[8px] rounded-[8px] mt-[2px]">
+                    <div className="bg-[#f0fdf4] flex gap-[8px] items-center p-[8px] rounded-[8px]">
                       <img
                         alt="ภาพยืนยันสภาพพัสดุ"
                         className="rounded-[8px] size-[48px] object-cover shrink-0"
                         src="/assets/5f0c5.png"
                       />
                       <div className="flex gap-[6px] items-start flex-1">
-                        <img alt="" className="size-[14px] mt-[2px] shrink-0" src="/assets/868f8.svg" />
+                        <img alt="" className="size-[14px] shrink-0" src="/assets/868f8.svg" />
                         <p className="font-semibold text-[11px] leading-[17px] text-[#15803d]">
                           ภาพยืนยันสภาพพัสดุตอนรับของ · พัสดุครบ ไม่ชำรุด
                         </p>
@@ -487,7 +487,7 @@ export function TrackOrderScreen({
                 type="button"
                 aria-label="แจ้งปัญหาพัสดุ สเปคไม่ตรง"
                 onClick={onReportIssue}
-                className="flex h-[44px] items-center self-start cursor-pointer"
+                className="flex h-[44px] items-center w-full cursor-pointer"
               >
                 <span className="font-semibold text-[12px] leading-[18px] text-[#001637] underline">
                   แจ้งปัญหาพัสดุ / สเปคไม่ตรง
@@ -499,9 +499,9 @@ export function TrackOrderScreen({
           <>
             <div className="px-[16px] w-full">
               <section className="bg-white border border-[#dde1ec] drop-shadow-[0px_2px_6px_rgba(23,43,77,0.06)] flex flex-col rounded-[12px] w-full overflow-hidden">
-                <div className="flex items-center justify-between p-[16px] font-bold text-[14px] text-[#001637]">
-                  <span>รายการที่ได้รับ (3 ชิ้น จาก 2 ร้านค้า)</span>
-                  <span>฿1,895</span>
+                <div className="flex items-center gap-[8px] p-[16px] font-bold text-[14px] leading-[21px] text-[#001637]">
+                  <span className="flex-1 min-w-0">รายการที่ได้รับ (3 ชิ้น จาก 2 ร้านค้า)</span>
+                  <span className="whitespace-nowrap">฿1,895</span>
                 </div>
                 {[
                   {
@@ -563,13 +563,15 @@ export function TrackOrderScreen({
                         className="flex items-center justify-center size-[44px] cursor-pointer"
                       >
                         <svg
-                          viewBox="0 0 24 24"
+                          viewBox="0 0 28 28"
                           className="size-[28px]"
                           fill={filled ? '#f59e0b' : 'none'}
                           stroke={filled ? '#f59e0b' : '#6b7385'}
-                          strokeWidth="1.8"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
                         >
-                          <path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5L2.6 9.3l6.5-.9L12 2.5z" />
+                          <path d="M14 3.5L17.27 10.5L24.5 11.43L19.13 16.57L20.53 24.5L14 20.77L7.47 24.5L8.87 16.57L3.5 11.43L10.73 10.5L14 3.5Z" />
                         </svg>
                       </button>
                     );

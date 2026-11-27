@@ -42,7 +42,7 @@ export function PaymentQRScreen({
           <h1 className="font-bold text-[24px] leading-[36px] text-[#001637]">
             ชำระเงินด้วยพร้อมเพย์
           </h1>
-          <div className="bg-[#ebeef7] drop-shadow-[0px_2px_2px_rgba(0,0,0,0.12)] flex items-start p-[12px] rounded-[12px] w-full">
+          <div className="bg-[#ebeef7] drop-shadow-[0px_2px_2px_rgba(0,0,0,0.25)] flex items-start p-[12px] rounded-[12px] w-full">
             <p className="font-semibold text-[12px] leading-[18px] text-[#001637]">
               Order #AS-8842 · 3 รายการ จาก 2 ร้านค้า
             </p>
@@ -62,7 +62,7 @@ export function PaymentQRScreen({
             >
               <img alt="PromptPay QR" className="size-full" src="/assets/160bc.svg" />
             </div>
-            <p className="text-[12px] leading-[18px] text-[#5f5e5a] text-center">ยอดชำระ</p>
+            <p className="font-normal text-[12px] leading-[18px] text-[#5f5e5a] text-center">ยอดชำระ</p>
             <p className="font-bold text-[28px] leading-[42px] text-[#001637] text-center">
               ฿{amount.toLocaleString()}
             </p>
@@ -93,7 +93,7 @@ export function PaymentQRScreen({
                 กำลังรอการชำระเงิน...
               </p>
             </div>
-            <p className="text-[12px] leading-[18px] text-[#5f5e5a]">
+            <p className="font-normal text-[12px] leading-[18px] text-[#5f5e5a]">
               ระบบจะพาไปหน้าถัดไปอัตโนมัติเมื่อได้รับยอดชำระ ไม่ต้องกดรีเฟรช
             </p>
           </div>
@@ -111,9 +111,9 @@ export function PaymentQRScreen({
               ].map((step, idx) => (
                 <div key={step} role="listitem" className="flex gap-[12px] items-center">
                   <div className="bg-[#ebeef7] flex items-center justify-center rounded-full shrink-0 size-[28px]">
-                    <span className="font-bold text-[12px] text-[#001637]">{idx + 1}</span>
+                    <span className="font-bold text-[12px] leading-[18px] text-[#001637]">{idx + 1}</span>
                   </div>
-                  <p className="text-[13px] leading-[20px] text-[#001637]">{step}</p>
+                  <p className="font-normal text-[13px] leading-[20px] text-[#001637]">{step}</p>
                 </div>
               ))}
             </div>

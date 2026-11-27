@@ -51,9 +51,9 @@ export function BottomNav({ active, onNavigate }: BottomNavProps) {
   return (
     <nav
       aria-label="เมนูหลัก"
-      className="sticky bottom-0 z-30 w-full backdrop-blur-[24px] bg-[#f9f9ff]/95 border-t border-[#dde1ec] shadow-[0px_-1px_6px_rgba(0,0,0,0.04)]"
+      className="sticky bottom-0 z-30 w-full backdrop-blur-[24px] bg-[#f9f9ff] border-t border-[#dde1ec] drop-shadow-[0px_-1px_6px_rgba(0,0,0,0.04)]"
     >
-      <div className="grid grid-cols-4 h-[64px] items-center px-[4px]">
+      <div className="flex h-[64px] items-center justify-around px-[4px] w-full">
         {tabs.map((tab) => {
           const isActive = active === tab.id;
           return (
@@ -62,23 +62,25 @@ export function BottomNav({ active, onNavigate }: BottomNavProps) {
               type="button"
               onClick={() => onNavigate(tab.target)}
               aria-current={isActive ? 'page' : undefined}
-              className={`flex flex-col items-center justify-center min-h-[44px] min-w-[44px] px-[6px] py-[4px] rounded-[8px] cursor-pointer transition-colors ${
-                isActive ? 'bg-[#ebeef7]' : 'hover:bg-[#f1f3fd]'
+              className={`flex flex-col items-center justify-center min-h-[44px] min-w-[44px] px-[8px] py-[4px] rounded-[8px] shrink-0 cursor-pointer ${
+                isActive ? 'bg-[#ebeef7]' : ''
               }`}
             >
-              <div className={`relative shrink-0 flex items-center justify-center ${tab.iconClass}`}>
+              <span className={`relative shrink-0 ${tab.iconClass}`}>
                 <img
                   alt=""
-                  className="block max-w-none size-full object-contain"
+                  className="absolute block inset-0 max-w-none size-full"
                   src={isActive ? tab.activeIcon : tab.inactiveIcon}
                 />
-              </div>
-              <span
-                className={`pt-[2px] text-[11px] leading-[14px] tracking-[0.22px] whitespace-nowrap ${
-                  isActive ? 'text-[#001637] font-medium' : 'text-[#5f5e5a] font-normal'
-                }`}
-              >
-                {tab.label}
+              </span>
+              <span className="flex flex-col items-start pt-[2px] shrink-0">
+                <span
+                  className={`text-[11px] leading-[14px] tracking-[0.22px] font-normal whitespace-nowrap ${
+                    isActive ? 'text-[#001637]' : 'text-[#5f5e5a]'
+                  }`}
+                >
+                  {tab.label}
+                </span>
               </span>
             </button>
           );

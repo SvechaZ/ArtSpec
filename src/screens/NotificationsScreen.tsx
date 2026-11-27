@@ -42,10 +42,7 @@ export function NotificationsScreen({
     return (
       <div className="flex flex-col gap-[8px] px-[16px] w-full">
         <p className="font-bold text-[12px] leading-[18px] text-[#5f5e5a]">{label}</p>
-        <div
-          role="list"
-          className="bg-white border border-[#dde1ec] rounded-[12px] shadow-[0px_2px_12px_0px_rgba(23,43,77,0.06)] overflow-hidden w-full"
-        >
+        <ul className="bg-white border border-[#dde1ec] rounded-[12px] shadow-[0px_2px_12px_0px_rgba(23,43,77,0.06)] overflow-hidden w-full">
           {items.map((item, idx) => {
             const bgClass =
               item.unread && item.highlighted === 'green'
@@ -67,11 +64,9 @@ export function NotificationsScreen({
                 : iconSrcMap[item.iconType];
 
             return (
-              <div key={item.id}>
-                {idx > 0 && <div className="bg-[#dde1ec] h-px w-full" />}
+              <li key={item.id} className={idx > 0 ? 'border-t border-[#dde1ec]' : undefined}>
                 <button
                   type="button"
-                  role="listitem"
                   aria-label={`${item.unread ? 'ยังไม่ได้อ่าน: ' : ''}${item.title} ${item.time}`}
                   onClick={() => onSelectNotification(item.id, item.targetScreen)}
                   className={`${bgClass} flex gap-[12px] items-start min-h-[72px] p-[16px] text-left w-full cursor-pointer`}
@@ -104,17 +99,17 @@ export function NotificationsScreen({
                   {item.unread && (
                     <img
                       alt=""
-                      className="size-[10px] shrink-0 mt-[2px]"
+                      className="size-[10px] shrink-0"
                       src={
                         item.highlighted === 'green' ? '/assets/7b7c8.svg' : '/assets/1d0c5.svg'
                       }
                     />
                   )}
                 </button>
-              </div>
+              </li>
             );
           })}
-        </div>
+        </ul>
       </div>
     );
   };
@@ -127,7 +122,7 @@ export function NotificationsScreen({
             type="button"
             aria-label="กลับ"
             onClick={onBack}
-            className="flex gap-[8px] h-[44px] items-center cursor-pointer"
+            className="flex gap-[8px] h-[44px] items-center w-[90px] cursor-pointer"
           >
             <img alt="" className="size-[20px]" src="/assets/043a0.svg" />
             <span className="font-semibold text-[13px] leading-[20px] text-[#001637]">กลับ</span>
@@ -137,9 +132,9 @@ export function NotificationsScreen({
               type="button"
               aria-label="อ่านทั้งหมด"
               onClick={onMarkAllRead}
-              className="flex h-[44px] items-center justify-center px-[8px] cursor-pointer"
+              className="flex h-[44px] items-center justify-center w-[90px] px-[8px] cursor-pointer"
             >
-              <span className="font-semibold text-[13px] leading-[20px] text-[#001637] underline">
+              <span className="font-semibold text-[13px] leading-[20px] text-[#001637] underline whitespace-nowrap">
                 อ่านทั้งหมด
               </span>
             </button>
@@ -147,9 +142,11 @@ export function NotificationsScreen({
         </div>
 
         <div className="flex gap-[8px] items-center">
-          <h1 className="font-bold text-[24px] leading-[36px] text-[#001637]">การแจ้งเตือน</h1>
+          <h1 className="font-bold text-[24px] leading-[36px] text-[#001637] whitespace-nowrap">
+            การแจ้งเตือน
+          </h1>
           {unreadCount > 0 && (
-            <span className="bg-[#f1f3fd] border border-[#001637] px-[10px] py-[3px] rounded-full font-semibold text-[11px] leading-[17px] text-[#001637]">
+            <span className="bg-[#f1f3fd] border border-[#001637] px-[10px] py-[3px] rounded-full font-semibold text-[11px] leading-[17px] text-[#001637] whitespace-nowrap">
               ใหม่ {unreadCount} รายการ
             </span>
           )}
@@ -160,7 +157,7 @@ export function NotificationsScreen({
       <div
         role="tablist"
         aria-label="กรองการแจ้งเตือน"
-        className="flex gap-[8px] items-center overflow-x-auto no-scrollbar px-[16px]"
+        className="flex gap-[8px] items-center overflow-x-auto no-scrollbar pl-[16px]"
       >
         {FILTER_TABS.map((tab) => {
           const selected = selectedFilter === tab;

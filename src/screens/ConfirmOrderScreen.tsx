@@ -65,7 +65,9 @@ export function ConfirmOrderScreen({
 
   return (
     <div className="bg-[#f9f9ff] min-h-full flex flex-col justify-between">
-      <div className="flex flex-col gap-[16px] pb-[24px]">
+      <div className="flex flex-col gap-[16px] pb-[39px]">
+        {/* 39px = Figma's 120px bottom reserve for an overlay footer, minus the 81px footer height */}
+
         {/* Header */}
         <header className="flex flex-col gap-[8px] pt-[8px] px-[16px]">
           <button
@@ -74,8 +76,8 @@ export function ConfirmOrderScreen({
             onClick={onBack}
             className="flex gap-[8px] h-[44px] items-center self-start cursor-pointer"
           >
-            <img alt="" className="size-[20px]" src="/assets/deb5d.svg" />
-            <span className="font-semibold text-[13px] leading-[20px] text-[#001637]">
+            <img alt="" className="size-[20px] shrink-0" src="/assets/deb5d.svg" />
+            <span className="font-semibold text-[13px] leading-[20px] text-[#001637] whitespace-nowrap">
               กลับแก้ไขรายการ
             </span>
           </button>
@@ -99,7 +101,7 @@ export function ConfirmOrderScreen({
                 role="tab"
                 aria-selected={deliveryMethod === 'relay'}
                 onClick={() => setDeliveryMethod('relay')}
-                className={`flex-1 flex flex-col items-center justify-center min-h-[44px] px-[10px] py-[8px] rounded-[8px] font-semibold text-[12px] leading-[18px] text-center cursor-pointer transition-colors ${
+                className={`w-[162px] shrink-0 flex flex-col items-center justify-center min-h-[44px] px-[10px] py-[8px] rounded-[8px] font-semibold text-[12px] leading-[18px] text-center cursor-pointer transition-colors ${
                   deliveryMethod === 'relay'
                     ? 'bg-[#001637] text-white'
                     : 'bg-white text-[#001637]'
@@ -113,7 +115,7 @@ export function ConfirmOrderScreen({
                 role="tab"
                 aria-selected={deliveryMethod === 'pickup'}
                 onClick={() => setDeliveryMethod('pickup')}
-                className={`flex-1 flex items-center justify-center min-h-[44px] px-[10px] py-[8px] rounded-[8px] font-semibold text-[12px] leading-[18px] text-center cursor-pointer transition-colors ${
+                className={`flex-1 flex items-center justify-center min-h-[44px] px-[10px] py-[13px] rounded-[8px] font-semibold text-[12px] leading-[18px] text-center cursor-pointer transition-colors ${
                   deliveryMethod === 'pickup'
                     ? 'bg-[#001637] text-white'
                     : 'bg-white text-[#001637]'
@@ -152,14 +154,14 @@ export function ConfirmOrderScreen({
               className="bg-[#f1f3fd] border-[1.5px] border-[#001637] flex flex-col gap-[12px] p-[16px] rounded-[12px] w-full"
             >
               <div className="flex gap-[8px] items-start w-full">
-                <img alt="" className="size-[20px] shrink-0 mt-[1px]" src="/assets/da3fa.svg" />
+                <img alt="" className="size-[20px] shrink-0" src="/assets/da3fa.svg" />
                 <h2 className="flex-1 font-bold text-[15px] leading-[23px] text-[#001637]">
                   AI จับคู่ไรเดอร์ที่รองรับวัสดุของคุณแล้ว
                 </h2>
               </div>
-              <div className="self-start bg-[#f0fdf4] flex gap-[6px] items-center px-[10px] py-[4px] rounded-full">
-                <img alt="" className="size-[8px]" src="/assets/f7a0e.svg" />
-                <span className="font-semibold text-[11px] leading-[17px] text-[#15803d]">
+              <div className="self-start bg-[#f0fdf4] flex gap-[6px] items-center px-[10px] py-[4px] rounded-full shrink-0">
+                <img alt="" className="size-[8px] shrink-0" src="/assets/f7a0e.svg" />
+                <span className="font-semibold text-[11px] leading-[17px] text-[#15803d] whitespace-nowrap">
                   พร้อมรับงานทันที
                 </span>
               </div>
@@ -168,7 +170,7 @@ export function ConfirmOrderScreen({
                   AI จับคู่ไรเดอร์ที่มีกล่องท้ายขนาดใหญ่ (รองรับเฟรม 50×70 ซม. แบบไม่ม้วน) และรับงานพ่วง 2 ร้านในเส้นทางเดียวกัน
                 </p>
               </div>
-              <div className="flex flex-wrap gap-[8px] w-full">
+              <div className="flex flex-wrap items-start gap-[8px] w-full">
                 {[
                   'กล่องท้าย Flat-Bed 60×80 cm',
                   'เส้นทางพ่วง 2 จุดแวะ (รวม 4.0 กม.)',
@@ -176,10 +178,10 @@ export function ConfirmOrderScreen({
                 ].map((badge) => (
                   <div
                     key={badge}
-                    className="bg-white border border-[#6b7385] flex gap-[6px] items-center px-[10px] py-[6px] rounded-full"
+                    className="bg-white border border-[#6b7385] flex gap-[6px] items-center px-[10px] py-[6px] rounded-full shrink-0"
                   >
-                    <img alt="" className="size-[14px]" src="/assets/55e7d.svg" />
-                    <span className="font-semibold text-[11px] leading-[17px] text-[#001637]">
+                    <img alt="" className="size-[14px] shrink-0" src="/assets/55e7d.svg" />
+                    <span className="font-semibold text-[11px] leading-[17px] text-[#001637] whitespace-nowrap">
                       {badge}
                     </span>
                   </div>
@@ -194,15 +196,15 @@ export function ConfirmOrderScreen({
           <section className="bg-white border border-[#dde1ec] drop-shadow-[0px_2px_6px_rgba(23,43,77,0.06)] flex flex-col rounded-[12px] w-full overflow-hidden">
             <div className="flex gap-[8px] items-center p-[16px]">
               <div className="bg-[#001637] flex items-center justify-center rounded-full shrink-0 size-[28px]">
-                <span className="font-bold text-[13px] text-white">1</span>
+                <span className="font-bold text-[13px] leading-[20px] text-white whitespace-nowrap">1</span>
               </div>
-              <div className="flex-1 min-w-0">
+              <div className="flex-1 flex flex-col gap-[2px] min-w-0">
                 <p className="font-semibold text-[11px] leading-[17px] text-[#5f5e5a]">จุดรับที่ 1</p>
                 <p className="font-bold text-[15px] leading-[23px] text-[#001637]">
                   ร้านสมใจ สาขาประชาอุทิศ
                 </p>
               </div>
-              <span className="bg-[#ebeef7] px-[10px] py-[4px] rounded-full font-semibold text-[11px] leading-[17px] text-[#001637] whitespace-nowrap">
+              <span className="bg-[#ebeef7] shrink-0 px-[10px] py-[4px] rounded-full font-semibold text-[11px] leading-[17px] text-[#001637] whitespace-nowrap">
                 1.2 กม.
               </span>
             </div>
@@ -218,7 +220,7 @@ export function ConfirmOrderScreen({
               <div className="flex-1 flex flex-col gap-[2px] min-w-0">
                 <div className="bg-[#f0fdf4] flex gap-[6px] items-center px-[10px] py-[5px] rounded-[8px] w-full">
                   <img alt="" className="size-[8px] shrink-0" src="/assets/f7a0e.svg" />
-                  <span className="font-semibold text-[11px] leading-[17px] text-[#15803d]">
+                  <span className="flex-1 min-w-0 font-semibold text-[11px] leading-[17px] text-[#15803d]">
                     เชลฟ์จริงอัปเดต 18 นาทีที่แล้ว · ร้านตรวจสเปคแล้ว
                   </span>
                 </div>
@@ -234,8 +236,8 @@ export function ConfirmOrderScreen({
                   }
                   className="flex gap-[6px] h-[44px] items-center self-start cursor-pointer"
                 >
-                  <img alt="" className="size-[16px]" src="/assets/471ba.svg" />
-                  <span className="font-semibold text-[12px] leading-[18px] text-[#001637]">
+                  <img alt="" className="size-[16px] shrink-0" src="/assets/471ba.svg" />
+                  <span className="font-semibold text-[12px] leading-[18px] text-[#001637] whitespace-nowrap">
                     ดูรูปขยาย
                   </span>
                 </button>
@@ -255,9 +257,9 @@ export function ConfirmOrderScreen({
                     </span>
                   </div>
                   {item.tag && (
-                    <div className="self-start bg-[#f1f3fd] border border-[#6b7385] flex gap-[6px] items-center px-[10px] py-[3px] rounded-full">
-                      <img alt="" className="size-[14px]" src="/assets/7150a.svg" />
-                      <span className="font-semibold text-[11px] leading-[17px] text-[#001637]">
+                    <div className="self-start bg-[#f1f3fd] border border-[#6b7385] flex gap-[6px] items-center px-[10px] py-[3px] rounded-full shrink-0">
+                      <img alt="" className="size-[14px] shrink-0" src="/assets/7150a.svg" />
+                      <span className="font-semibold text-[11px] leading-[17px] text-[#001637] whitespace-nowrap">
                         {item.tag}
                       </span>
                     </div>
@@ -273,15 +275,15 @@ export function ConfirmOrderScreen({
           <section className="bg-white border border-[#dde1ec] drop-shadow-[0px_2px_6px_rgba(23,43,77,0.06)] flex flex-col rounded-[12px] w-full overflow-hidden">
             <div className="flex gap-[8px] items-center p-[16px]">
               <div className="bg-[#001637] flex items-center justify-center rounded-full shrink-0 size-[28px]">
-                <span className="font-bold text-[13px] text-white">2</span>
+                <span className="font-bold text-[13px] leading-[20px] text-white whitespace-nowrap">2</span>
               </div>
-              <div className="flex-1 min-w-0">
+              <div className="flex-1 flex flex-col gap-[2px] min-w-0">
                 <p className="font-semibold text-[11px] leading-[17px] text-[#5f5e5a]">จุดรับที่ 2</p>
                 <p className="font-bold text-[15px] leading-[23px] text-[#001637]">
                   Atelier Paperie & Fine Supplies
                 </p>
               </div>
-              <span className="bg-[#ebeef7] px-[10px] py-[4px] rounded-full font-semibold text-[11px] leading-[17px] text-[#001637] whitespace-nowrap">
+              <span className="bg-[#ebeef7] shrink-0 px-[10px] py-[4px] rounded-full font-semibold text-[11px] leading-[17px] text-[#001637] whitespace-nowrap">
                 +2.8 กม. (จุดแวะทางผ่าน)
               </span>
             </div>
@@ -297,7 +299,7 @@ export function ConfirmOrderScreen({
               <div className="flex-1 flex flex-col gap-[2px] min-w-0">
                 <div className="bg-[#f0fdf4] flex gap-[6px] items-center px-[10px] py-[5px] rounded-[8px] w-full">
                   <img alt="" className="size-[8px] shrink-0" src="/assets/f7a0e.svg" />
-                  <span className="font-semibold text-[11px] leading-[17px] text-[#15803d]">
+                  <span className="flex-1 min-w-0 font-semibold text-[11px] leading-[17px] text-[#15803d]">
                     เชลฟ์จริงอัปเดต 45 นาทีที่แล้ว · ซีลสมบูรณ์
                   </span>
                 </div>
@@ -313,8 +315,8 @@ export function ConfirmOrderScreen({
                   }
                   className="flex gap-[6px] h-[44px] items-center self-start cursor-pointer"
                 >
-                  <img alt="" className="size-[16px]" src="/assets/471ba.svg" />
-                  <span className="font-semibold text-[12px] leading-[18px] text-[#001637]">
+                  <img alt="" className="size-[16px] shrink-0" src="/assets/471ba.svg" />
+                  <span className="font-semibold text-[12px] leading-[18px] text-[#001637] whitespace-nowrap">
                     ดูรูปขยาย
                   </span>
                 </button>
@@ -334,9 +336,9 @@ export function ConfirmOrderScreen({
                     </span>
                   </div>
                   {item.tag && (
-                    <div className="self-start bg-[#f1f3fd] border border-[#6b7385] flex gap-[6px] items-center px-[10px] py-[3px] rounded-full">
-                      <img alt="" className="size-[14px]" src="/assets/7150a.svg" />
-                      <span className="font-semibold text-[11px] leading-[17px] text-[#001637]">
+                    <div className="self-start bg-[#f1f3fd] border border-[#6b7385] flex gap-[6px] items-center px-[10px] py-[3px] rounded-full shrink-0">
+                      <img alt="" className="size-[14px] shrink-0" src="/assets/7150a.svg" />
+                      <span className="font-semibold text-[11px] leading-[17px] text-[#001637] whitespace-nowrap">
                         {item.tag}
                       </span>
                     </div>
@@ -354,7 +356,7 @@ export function ConfirmOrderScreen({
               สรุปค่าใช้จ่ายรวม
             </h2>
             <div className="flex gap-[12px] items-start justify-between">
-              <p className="text-[12px] leading-[18px] text-[#5f5e5a]">
+              <p className="font-normal text-[12px] leading-[18px] text-[#5f5e5a]">
                 ค่าสินค้า ({totalCount} รายการ จาก 2 ร้านค้า)
               </p>
               <span className="font-bold text-[14px] leading-[21px] text-[#001637] whitespace-nowrap">
@@ -363,13 +365,13 @@ export function ConfirmOrderScreen({
             </div>
             <div className="flex gap-[12px] items-start justify-between">
               <div className="flex-1 flex flex-col gap-[6px]">
-                <p className="text-[12px] leading-[18px] text-[#5f5e5a]">
+                <p className="font-normal text-[12px] leading-[18px] text-[#5f5e5a]">
                   {deliveryMethod === 'pickup'
                     ? 'รับสินค้าเองที่ร้าน'
                     : 'ค่าจัดส่งรวมแบบจุดแวะ (Multi-stop 2 ร้าน + กล่องขนาดใหญ่)'}
                 </p>
                 {deliveryMethod === 'relay' && !isArchesSeparate && (
-                  <span className="self-start bg-[#f0fdf4] px-[10px] py-[3px] rounded-full font-semibold text-[11px] leading-[17px] text-[#15803d]">
+                  <span className="self-start bg-[#f0fdf4] px-[10px] py-[3px] rounded-full font-semibold text-[11px] leading-[17px] text-[#15803d] whitespace-nowrap">
                     ประหยัด ฿25 จากเส้นทางพ่วง
                   </span>
                 )}
@@ -379,14 +381,14 @@ export function ConfirmOrderScreen({
                   ฿{deliveryFee}
                 </p>
                 {deliveryMethod === 'relay' && !isArchesSeparate && (
-                  <p className="text-[12px] leading-[18px] text-[#5f5e5a] line-through">฿90</p>
+                  <p className="font-normal text-[12px] leading-[18px] text-[#5f5e5a] line-through">฿90</p>
                 )}
               </div>
             </div>
             <div className="bg-[#dde1ec] h-px w-full" />
             <div className="flex items-center justify-between font-bold text-[#001637]">
               <span className="text-[15px] leading-[23px]">ยอดชำระสุทธิ</span>
-              <span className="text-[22px] leading-[33px]">฿{netTotal.toLocaleString()}</span>
+              <span className="text-[22px] leading-[33px] whitespace-nowrap">฿{netTotal.toLocaleString()}</span>
             </div>
           </section>
         </div>
@@ -395,7 +397,7 @@ export function ConfirmOrderScreen({
       {/* Sticky Checkout Bar */}
       <footer className="sticky bottom-0 z-30 bg-white border-t border-[#dde1ec] drop-shadow-[0px_-4px_6px_rgba(0,22,55,0.1)] flex gap-[12px] items-center p-[16px] w-full">
         <div className="flex-1 min-w-0">
-          <p className="text-[11px] leading-[17px] text-[#5f5e5a]">
+          <p className="font-normal text-[11px] leading-[17px] text-[#5f5e5a]">
             ยอดรวมสุทธิ ({deliveryMethod === 'pickup' ? 'รับเองที่ร้าน' : '2 จุดรับ'})
           </p>
           <p className="font-bold text-[20px] leading-[30px] text-[#001637]">

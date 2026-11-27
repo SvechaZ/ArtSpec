@@ -11,16 +11,19 @@ const REPORTABLE_ITEMS = [
     id: 'saunders',
     name: 'กระดาษสีน้ำ Saunders Waterford 300 GSM',
     meta: 'ร้านสมใจ · ฿790',
+    ariaLabel: 'เลือก กระดาษสีน้ำ Saunders Waterford จากร้านสมใจ เพื่อแจ้งปัญหา',
   },
   {
     id: 'brush',
     name: 'พู่กันกลมขนกระรอก เบอร์ 8',
     meta: 'ร้านสมใจ · ฿450',
+    ariaLabel: 'เลือก พู่กันกลมขนกระรอก จากร้านสมใจ เพื่อแจ้งปัญหา',
   },
   {
     id: 'winsor',
     name: 'สีน้ำ Winsor & Newton เกรด Artist (14ml)',
     meta: 'Atelier Paperie · ฿590',
+    ariaLabel: 'เลือก สีน้ำ Winsor & Newton จากร้าน Atelier Paperie เพื่อแจ้งปัญหา',
   },
 ];
 
@@ -33,6 +36,16 @@ const ISSUE_TYPES = [
 ];
 
 const RESOLUTIONS = ['เปลี่ยนสินค้า', 'คืนเงิน', 'ให้ร้านติดต่อกลับ'];
+
+// Module scope keeps the counter across visits to this screen. Mock reports already use
+// '#RP-2291', so generated ids start after it.
+let nextReportNumber = 2292;
+
+function createReportId(): string {
+  const id = `#RP-${String(nextReportNumber).padStart(4, '0')}`;
+  nextReportNumber += 1;
+  return id;
+}
 
 export function ReportIssueScreen({ onBack, onSubmitReport }: ReportIssueScreenProps) {
   const [selectedItems, setSelectedItems] = useState<string[]>([
@@ -64,7 +77,7 @@ export function ReportIssueScreen({ onBack, onSubmitReport }: ReportIssueScreenP
     const hh = String(now.getHours()).padStart(2, '0');
     const mm = String(now.getMinutes()).padStart(2, '0');
     onSubmitReport({
-      id: '#RP-2291',
+      id: createReportId(),
       submittedAt: `ส่งเมื่อ วันนี้ · ${hh}:${mm} น.`,
       statusLabel: '● รอร้านตรวจสอบ',
       items: selectedItems,
@@ -85,7 +98,7 @@ export function ReportIssueScreen({ onBack, onSubmitReport }: ReportIssueScreenP
             type="button"
             aria-label="กลับ"
             onClick={onBack}
-            className="flex gap-[8px] h-[44px] items-center self-start cursor-pointer"
+            className="flex gap-[8px] h-[44px] items-center w-[150px] cursor-pointer"
           >
             <img alt="" className="size-[20px]" src="/assets/043a0.svg" />
             <span className="font-semibold text-[13px] leading-[20px] text-[#001637]">กลับ</span>
@@ -103,7 +116,7 @@ export function ReportIssueScreen({ onBack, onSubmitReport }: ReportIssueScreenP
         {/* Step 1: Select items */}
         <div className="px-[16px] w-full">
           <section className="bg-white border border-[#dde1ec] drop-shadow-[0px_2px_6px_rgba(23,43,77,0.06)] flex flex-col gap-[4px] p-[16px] rounded-[12px] w-full">
-            <div className="flex gap-[8px] items-center pb-[4px]">
+            <div className="flex gap-[8px] items-center">
               <div className="bg-[#001637] flex items-center justify-center rounded-full shrink-0 size-[24px]">
                 <span className="font-bold text-[12px] text-white">1</span>
               </div>
@@ -120,7 +133,7 @@ export function ReportIssueScreen({ onBack, onSubmitReport }: ReportIssueScreenP
                   type="button"
                   role="checkbox"
                   aria-checked={checked}
-                  aria-label={`เลือก ${item.name} เพื่อแจ้งปัญหา`}
+                  aria-label={item.ariaLabel}
                   onClick={() => toggleItem(item.name)}
                   className="flex gap-[8px] items-center w-full text-left cursor-pointer"
                 >
@@ -135,7 +148,7 @@ export function ReportIssueScreen({ onBack, onSubmitReport }: ReportIssueScreenP
                       {checked && <img alt="" className="size-[16px]" src="/assets/e913f.svg" />}
                     </span>
                   </div>
-                  <div className="flex-1 min-w-0 py-[6px]">
+                  <div className="flex-1 min-w-0">
                     <p className="font-semibold text-[13px] leading-[20px] text-[#001637]">
                       {item.name}
                     </p>
@@ -167,7 +180,7 @@ export function ReportIssueScreen({ onBack, onSubmitReport }: ReportIssueScreenP
             aria-label="ประเภทปัญหา"
             className="bg-white border border-[#dde1ec] drop-shadow-[0px_2px_6px_rgba(23,43,77,0.06)] flex flex-col gap-[4px] p-[16px] rounded-[12px] w-full"
           >
-            <div className="flex gap-[8px] items-center pb-[4px]">
+            <div className="flex gap-[8px] items-center">
               <div className="bg-[#001637] flex items-center justify-center rounded-full shrink-0 size-[24px]">
                 <span className="font-bold text-[12px] text-white">2</span>
               </div>
@@ -304,7 +317,7 @@ export function ReportIssueScreen({ onBack, onSubmitReport }: ReportIssueScreenP
             aria-label="ต้องการให้ดำเนินการ"
             className="bg-white border border-[#dde1ec] drop-shadow-[0px_2px_6px_rgba(23,43,77,0.06)] flex flex-col gap-[4px] p-[16px] rounded-[12px] w-full"
           >
-            <div className="flex gap-[8px] items-center pb-[4px]">
+            <div className="flex gap-[8px] items-center">
               <div className="bg-[#001637] flex items-center justify-center rounded-full shrink-0 size-[24px]">
                 <span className="font-bold text-[12px] text-white">4</span>
               </div>

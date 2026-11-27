@@ -13,7 +13,7 @@ export function MyReportsScreen({ reports, onBack }: MyReportsScreenProps) {
           type="button"
           aria-label="กลับไปบัญชี"
           onClick={onBack}
-          className="flex gap-[8px] h-[44px] items-center self-start cursor-pointer"
+          className="flex gap-[8px] h-[44px] items-center w-[150px] cursor-pointer"
         >
           <img alt="" className="size-[20px]" src="/assets/043a0.svg" />
           <span className="font-semibold text-[13px] leading-[20px] text-[#001637]">กลับ</span>
@@ -33,7 +33,7 @@ export function MyReportsScreen({ reports, onBack }: MyReportsScreenProps) {
           <article
             key={report.id}
             role="listitem"
-            className="bg-white border border-[#dde1ec] flex flex-col gap-[12px] p-[16px] rounded-[12px] w-full"
+            className="bg-white border border-[#dde1ec] flex flex-col gap-[12px] leading-[normal] p-[16px] rounded-[12px] w-full"
           >
             <div className="flex items-center justify-between gap-[8px]">
               <div className="flex flex-col gap-[2px]">

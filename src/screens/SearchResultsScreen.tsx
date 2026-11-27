@@ -99,7 +99,7 @@ export function SearchResultsScreen({
                   <img
                     alt="Saunders Waterford 300 GSM"
                     className="size-full object-cover"
-                    src="/assets/37e51.png"
+                    src="/assets/5f0c5.png"
                   />
                 </div>
                 <div className="flex-1 flex flex-col gap-[4px] min-w-0">
@@ -410,7 +410,7 @@ export function SearchResultsScreen({
             type="button"
             aria-label="กลับแก้ไขสเปค"
             onClick={onBackToSpecs}
-            className="flex gap-[8px] h-[44px] items-center self-start cursor-pointer"
+            className="flex gap-[8px] h-[44px] items-center self-start w-[150px] cursor-pointer"
           >
             <img alt="" className="size-[20px]" src="/assets/deb5d.svg" />
             <span className="font-semibold text-[13px] leading-[20px] text-[#001637]">
@@ -430,7 +430,7 @@ export function SearchResultsScreen({
 
         {/* Sort pills */}
         <div
-          role="radiogroup"
+          role="group"
           aria-label="เรียงลำดับร้านค้า"
           className="flex gap-[8px] items-center overflow-x-auto no-scrollbar px-[16px]"
         >
@@ -486,11 +486,11 @@ export function SearchResultsScreen({
               </span>
             ) : (
               <span className="bg-[#fffbeb] px-[8px] py-[2px] rounded-full font-semibold text-[11px] leading-[17px] text-[#b45309] whitespace-nowrap">
-                ขาด {missingSpecs.length} สเปค: {missingSpecs[0]}
+                ขาด {missingSpecs.length} สเปค: {missingSpecs.join(', ')}
               </span>
             )}
             <span className="font-bold text-[12px] leading-[18px] text-[#001637] whitespace-nowrap">
-              ยอดรวม ฿{totalPrice.toLocaleString()}
+              ยอดรวม ฿{totalPrice.toLocaleString('en-US')}
             </span>
           </div>
         </div>
@@ -509,10 +509,9 @@ export function SearchResultsScreen({
         ) : (
           <button
             type="button"
-            disabled={selectedItemsCount === 0}
-            aria-label={`สรุปรายการและรวมส่ง ${selectedItemsCount} ชิ้น จาก ${selectedShopsCount} ร้าน ยอดรวม ${totalPrice.toLocaleString()} บาท`}
+            aria-label={`สรุปรายการและรวมส่ง ${selectedItemsCount} ชิ้น จาก ${selectedShopsCount} ร้าน ยอดรวม ${totalPrice.toLocaleString('en-US')} บาท`}
             onClick={onGoToConfirm}
-            className="bg-[#002766] disabled:opacity-50 flex h-[48px] items-center justify-center px-[16px] rounded-[8px] shrink-0 cursor-pointer"
+            className="bg-[#002766] flex h-[48px] items-center justify-center px-[16px] rounded-[8px] shrink-0 cursor-pointer"
           >
             <span className="font-bold text-[13px] leading-[20px] text-white whitespace-nowrap">
               สรุปรายการและรวมส่ง →

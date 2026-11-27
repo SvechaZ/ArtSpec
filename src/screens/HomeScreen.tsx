@@ -38,9 +38,13 @@ export function HomeScreen({
   const paintSpecs = specs.filter((s) => s.group === 'ประเภทสี');
   const customSpecs = specs.filter((s) => s.group === 'เพิ่มเอง');
 
+  const isInitial = aiPhase === 'initial';
   const isLoading = aiPhase === 'loading';
   const isError = aiPhase === 'error';
   const isExpanded = aiPhase === 'expanded';
+  // Every phase after 'initial' uses the longer copy in the AI card and the SOS panel.
+  const isAiOpen = !isInitial;
+  const isSamplePrompt = prompt.trim() === SAMPLE_PROJECT_PROMPT;
 
   const handleSearchClick = () => {
     if (specs.length === 0) {
@@ -54,14 +58,16 @@ export function HomeScreen({
   const renderSpecGroup = (title: string, items: SpecChip[]) => {
     if (items.length === 0) return null;
     return (
-      <div className="flex flex-col gap-[8px] w-full">
+      <div className="flex flex-col gap-[8px] items-start w-full">
         <p className="font-bold leading-[18px] text-[12px] text-[#5f5e5a]">{title}</p>
         {items.map((chip) => {
           const isMustHave = chip.requirement === 'must-have';
+          const requirementLabel = isMustHave ? 'ต้องตรง' : 'ยืดหยุ่นได้';
+          const subLabel = chip.isCustom ? `${requirementLabel} · เพิ่มโดยคุณ` : requirementLabel;
           return (
             <div
               key={chip.id}
-              aria-label={`${chip.label}, ${isMustHave ? 'ต้องตรง' : 'ยืดหยุ่นได้'}`}
+              aria-label={`${chip.label}, ${subLabel}`}
               className={`flex gap-[4px] items-center min-h-[52px] pl-[16px] pr-[4px] rounded-[26px] w-full transition-colors ${
                 isMustHave
                   ? 'bg-[#001637] text-white'
@@ -71,7 +77,7 @@ export function HomeScreen({
               <button
                 type="button"
                 onClick={() => onEditSpec(chip)}
-                className="flex-1 flex flex-col items-start py-[4px] text-left cursor-pointer"
+                className="flex-1 min-w-0 flex flex-col items-start py-[4px] text-left cursor-pointer"
               >
                 <span className="font-semibold leading-[21px] text-[14px] w-full">
                   {chip.label}
@@ -81,7 +87,7 @@ export function HomeScreen({
                     isMustHave ? 'text-white' : 'text-[#5f5e5a]'
                   }`}
                 >
-                  {isMustHave ? 'ต้องตรง' : 'ยืดหยุ่นได้'}
+                  {subLabel}
                 </span>
               </button>
               <button
@@ -128,11 +134,11 @@ export function HomeScreen({
             onClick={onOutOfScope}
             className="flex items-center gap-[8px] min-h-[28px] cursor-pointer text-left"
           >
-            <img alt="" className="h-[13.33px] w-[10.67px]" src="/assets/76e45.svg" />
+            <img alt="" className="h-[13.333px] w-[10.667px]" src="/assets/76e45.svg" />
             <span className="text-[12px] leading-[18px] tracking-[0.12px] text-[#44474e] whitespace-nowrap">
               ใกล้ มจธ. ประชาอุทิศ
             </span>
-            <img alt="" className="h-[4.32px] w-[11px]" src="/assets/91cae.svg" />
+            <img alt="" className="h-[4.317px] w-[11px]" src="/assets/91cae.svg" />
           </button>
         </div>
         <button
@@ -141,7 +147,7 @@ export function HomeScreen({
           aria-label={`การแจ้งเตือน ใหม่ ${unreadNotifCount} รายการ`}
           className="relative flex items-center justify-center rounded-full size-[44px] cursor-pointer hover:bg-[#ebeef7]/60"
         >
-          <img alt="" className="h-[18.33px] w-[14.67px]" src="/assets/0a541.svg" />
+          <img alt="" className="h-[18.333px] w-[14.667px]" src="/assets/0a541.svg" />
           {unreadNotifCount > 0 && (
             <span className="absolute right-[10px] top-[10px] size-[8px] rounded-full bg-[#ba1a1a] ring-2 ring-[#f9f9ff]" />
           )}
@@ -157,13 +163,13 @@ export function HomeScreen({
 
           <div className="flex flex-col gap-[12px] pt-[12px] w-full">
             <div className="bg-white drop-shadow-[0px_2px_6px_rgba(23,43,77,0.06)] flex items-center rounded-[12px] w-full relative">
-              <div className="pl-[14px] flex items-center shrink-0">
-                <img alt="" className="size-[16.5px]" src="/assets/14f2d.svg" />
+              <div className="flex items-center shrink-0">
+                <img alt="" className="h-[16.5px] w-[30.5px] shrink-0" src="/assets/14f2d.svg" />
               </div>
               <button
                 type="button"
                 onClick={onOutOfScope}
-                className="flex-1 h-[48px] flex items-center pl-[12px] pr-[40px] text-left cursor-pointer"
+                className="flex-1 min-w-0 h-[48px] flex items-center pl-[12px] pr-[40px] text-left cursor-pointer"
               >
                 <span className="text-[14px] text-[#75777f] tracking-[0.07px] truncate">
                   ค้นหาอุปกรณ์ศิลปะ แบรนด์ สเปกวัสดุ...
@@ -205,7 +211,7 @@ export function HomeScreen({
                 onClick={onOutOfScope}
                 className="bg-[#ebeef7] flex gap-[6px] items-center px-[12px] py-[6px] rounded-[8px] shrink-0 cursor-pointer"
               >
-                <img alt="" className="h-[11.24px] w-[11.88px]" src="/assets/9951b.svg" />
+                <img alt="" className="h-[11.243px] w-[11.875px]" src="/assets/9951b.svg" />
                 <span className="font-semibold text-[12px] leading-[18px] text-[#001637] tracking-[0.12px] whitespace-nowrap">
                   พู่กันขนสัตว์แท้ Kolinsky
                 </span>
@@ -221,7 +227,9 @@ export function HomeScreen({
             isLoading || isError ? 'border-[1.5px] border-[#001637]' : ''
           }`}
         >
-          <div className="flex gap-[12px] items-center w-full">
+          <div
+            className={`flex gap-[12px] w-full ${isInitial ? 'items-center justify-center' : 'items-start'}`}
+          >
             <div
               className={`flex items-center justify-center rounded-[10px] shrink-0 size-[40px] ${
                 isLoading || isError ? 'bg-[#f1f3fd]' : ''
@@ -229,7 +237,7 @@ export function HomeScreen({
             >
               <img alt="" className="size-[22px]" src="/assets/ca6a6.svg" />
             </div>
-            <div className="flex-1 flex flex-col gap-[2px]">
+            <div className="flex-1 min-w-0 flex flex-col gap-[2px]">
               <h2 className="font-bold leading-[24px] text-[16px] text-[#001637]">
                 ให้ AI ช่วยจัดลิสต์จากโปรเจกต์ของคุณ
               </h2>
@@ -283,7 +291,7 @@ export function HomeScreen({
                 className="bg-[#fef2f2] flex gap-[8px] items-center p-[12px] rounded-[8px] w-full"
               >
                 <img alt="" className="size-[18px] shrink-0" src="/assets/2e088.svg" />
-                <p className="font-semibold leading-[20px] text-[13px] text-[#b91c1c]">
+                <p className="flex-1 min-w-0 font-semibold leading-[20px] text-[13px] text-[#b91c1c]">
                   กรุณาพิมพ์รายละเอียดโปรเจกต์ก่อนกดวิเคราะห์
                 </p>
               </div>
@@ -302,7 +310,7 @@ export function HomeScreen({
             >
               <img alt="" className="size-[18px]" src="/assets/21c1a.svg" />
               <span className="font-semibold leading-[21px] text-[14px] text-[#001637] whitespace-nowrap">
-                {isExpanded || isLoading || isError ? 'แนบรูป Reference' : 'แนบรูป Ref'}
+                {isAiOpen ? 'แนบรูป Reference' : 'แนบรูป Ref'}
               </span>
             </button>
 
@@ -314,7 +322,7 @@ export function HomeScreen({
               className={`flex flex-1 h-[48px] items-center justify-center rounded-[8px] font-semibold leading-[21px] text-[14px] whitespace-nowrap transition-colors ${
                 isLoading
                   ? 'bg-[#002766] text-white opacity-60 cursor-wait'
-                  : isExpanded && prompt.trim() === SAMPLE_PROJECT_PROMPT
+                  : isExpanded && isSamplePrompt
                   ? 'bg-[#ebeef7] text-[#75777f] cursor-pointer'
                   : 'bg-[#002766] text-white cursor-pointer'
               }`}
@@ -328,7 +336,7 @@ export function HomeScreen({
             <div
               aria-live="polite"
               aria-busy="true"
-              className="flex flex-col gap-[12px] w-full pt-[4px]"
+              className="flex flex-col gap-[12px] items-start w-full"
             >
               <div className="flex gap-[12px] items-center w-full">
                 <img
@@ -336,7 +344,7 @@ export function HomeScreen({
                   className="size-[24px] shrink-0 animate-spin-loader"
                   src="/assets/fc3b7.svg"
                 />
-                <p className="font-semibold leading-[20px] text-[13px] text-[#001637]">
+                <p className="flex-1 min-w-0 font-semibold leading-[20px] text-[13px] text-[#001637]">
                   AI กำลังวิเคราะห์ขนาดเฟรมและประเภทสี...
                 </p>
               </div>
@@ -358,6 +366,40 @@ export function HomeScreen({
                   แตะเพื่อแก้ไขหรือลบสเปคที่ไม่ต้องการก่อนค้นหา
                 </p>
 
+                {specs.length === 0 && (
+                  <div
+                    role="status"
+                    className="bg-[#f1f3fd] border border-dashed border-[#6b7385] flex flex-col gap-[8px] items-center overflow-hidden p-[16px] rounded-[12px] w-full"
+                  >
+                    <p className="font-bold leading-[normal] text-[14px] text-[#001637] text-center w-full">
+                      ยังไม่มีสเปคในลิสต์
+                    </p>
+                    <p className="font-normal leading-[18px] text-[12px] text-[#5f5e5a] text-center w-full">
+                      ต้องมีอย่างน้อย 1 สเปคเพื่อค้นหาร้านที่มีของครบ เพิ่มสเปคเอง หรือให้ AI วิเคราะห์ใหม่จากโปรเจกต์เดิม
+                    </p>
+                    <div className="flex gap-[8px] items-start w-full">
+                      <button
+                        type="button"
+                        onClick={onOpenAddSpec}
+                        className="bg-white border border-[#6b7385] flex flex-1 h-[44px] items-center justify-center min-w-0 overflow-hidden px-[12px] rounded-[8px] cursor-pointer"
+                      >
+                        <span className="font-bold leading-[normal] text-[13px] text-[#001637] whitespace-nowrap">
+                          + เพิ่มสเปคเอง
+                        </span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={onAnalyze}
+                        className="bg-[#001637] flex flex-1 h-[44px] items-center justify-center min-w-0 overflow-hidden px-[12px] rounded-[8px] cursor-pointer"
+                      >
+                        <span className="font-bold leading-[normal] text-[13px] text-white whitespace-nowrap">
+                          ให้ AI วิเคราะห์ใหม่
+                        </span>
+                      </button>
+                    </div>
+                  </div>
+                )}
+
                 {renderSpecGroup('ขนาดเฟรม / กระดาษ', sizePaperSpecs)}
                 {renderSpecGroup('ประเภทสี', paintSpecs)}
                 {renderSpecGroup('เพิ่มเอง', customSpecs)}
@@ -366,7 +408,7 @@ export function HomeScreen({
                   type="button"
                   aria-label="เพิ่มหมวดหรือสเปคเอง"
                   onClick={onOpenAddSpec}
-                  className="flex gap-[8px] items-center min-h-[36px] cursor-pointer"
+                  className="flex gap-[8px] items-center cursor-pointer"
                 >
                   <img alt="" className="size-[16px]" src="/assets/9da29.svg" />
                   <span className="font-semibold leading-[20px] text-[13px] text-[#001637]">
@@ -378,11 +420,11 @@ export function HomeScreen({
                   <div
                     id="spec-error"
                     role="alert"
-                    className="bg-[#fef2f2] flex gap-[8px] items-center p-[10px] rounded-[8px] w-full"
+                    className="bg-[#fef2f2] flex gap-[8px] items-center p-[12px] rounded-[8px] w-full"
                   >
                     <img alt="" className="size-[18px] shrink-0" src="/assets/2e088.svg" />
-                    <p className="font-semibold text-[12px] text-[#b91c1c]">
-                      กรุณาเลือกสเปคอย่างน้อย 1 รายการก่อนค้นหา
+                    <p className="flex-1 min-w-0 font-semibold leading-[20px] text-[13px] text-[#b91c1c]">
+                      เลือกอย่างน้อย 1 สเปคก่อนค้นหาร้าน
                     </p>
                   </div>
                 )}
@@ -393,7 +435,7 @@ export function HomeScreen({
                 aria-label="ค้นหาร้านที่มีของครบตามสเปคที่เลือก"
                 aria-describedby={specEmptyError ? 'spec-error' : undefined}
                 onClick={handleSearchClick}
-                className="bg-[#002766] flex font-bold h-[48px] items-center justify-center rounded-[8px] text-[14px] text-white w-full cursor-pointer"
+                className="bg-[#002766] flex font-bold h-[48px] items-center justify-center leading-[21px] rounded-[8px] text-[14px] text-white w-full whitespace-nowrap cursor-pointer"
               >
                 ค้นหาร้านที่มีของครบ ({specs.length} สเปค)
               </button>
@@ -402,15 +444,15 @@ export function HomeScreen({
         </section>
 
         {/* Deadline SOS Panel */}
-        <section className="pt-[8px] w-full">
+        <section className={`${isInitial ? 'pt-[8px]' : ''} w-full`}>
           <div className="bg-[#172b4d] flex flex-col items-start overflow-hidden p-[20px] relative rounded-[12px] shadow-[0px_10px_15px_-3px_rgba(0,0,0,0.1),0px_4px_6px_-4px_rgba(0,0,0,0.1)] w-full">
             <div className="absolute bg-[#002766]/40 blur-[40px] bottom-[-39.5px] right-[-40px] rounded-full size-[176px] pointer-events-none" />
             <div className="relative flex flex-col w-full">
               <div className="flex items-start justify-between w-full">
                 <div className="backdrop-blur-[12px] bg-white/10 flex gap-[6px] items-center px-[10px] py-[4px] rounded-[6px]">
-                  <img alt="" className="h-[13.33px] w-[10.67px]" src="/assets/a5f65.svg" />
-                  <span className="font-bold text-[#d7e2ff] text-[11px] leading-[14px] tracking-[0.55px]">
-                    {isExpanded || isLoading || isError ? 'บริการเร่งด่วนสำหรับศิลปิน' : 'บริการเร่งด่วน'}
+                  <img alt="" className="h-[13.333px] w-[10.667px]" src="/assets/a5f65.svg" />
+                  <span className="font-bold text-[#d7e2ff] text-[11px] leading-[14px] tracking-[0.55px] uppercase">
+                    {isAiOpen ? 'บริการเร่งด่วนสำหรับศิลปิน' : 'บริการเร่งด่วน'}
                   </span>
                 </div>
                 <div className="bg-[#ffb436] px-[8px] py-[2px] rounded-[4px]">
@@ -422,25 +464,24 @@ export function HomeScreen({
 
               <div className="pt-[15px] flex flex-col gap-[4px] w-full">
                 <h2 className="font-bold text-[22px] leading-[27.5px] tracking-[-0.33px] text-white">
-                  {isExpanded || isLoading || isError ? 'Deadline SOS ด่วนพิเศษ' : 'ส่งด่วนพิเศษ'}
+                  {isAiOpen ? 'Deadline SOS ด่วนพิเศษ' : 'ส่งด่วนพิเศษ'}
                 </h2>
-                {(isExpanded || isLoading || isError) && (
+                {isAiOpen && (
                   <p className="font-normal text-[12px] leading-[18px] tracking-[0.12px] text-[#8093bb]">
-                    จัดส่งด่วนภายใน 30-45 นาที สำหรับส่งธีสิส โปรเจกต์จัดแสดง
-                    และงานนิทรรศการเร่งด่วน การันตีตรวจสอบสต็อกเรียลไทม์
+                    จัดส่งด่วนภายใน 30-45 นาที สำหรับส่งธีสิส โปรเจกต์จัด แสดง และงานนิทรรศการเร่งด่วน การันตีตรวจสอบสต็อกเรียล ไทม์
                   </p>
                 )}
               </div>
 
               <div className="pt-[16px] w-full">
-                <div className="backdrop-blur-[4px] bg-white/10 flex gap-[10px] items-center p-[12px] rounded-[8px] w-full">
+                <div className="backdrop-blur-[4px] bg-white/10 flex gap-[10px] items-start p-[12px] rounded-[8px] w-full">
                   <div className="flex flex-1 gap-[8px] items-center min-w-0">
                     <img alt="" className="h-[15.75px] w-[16.5px] shrink-0" src="/assets/84b48.svg" />
                     <div className="flex flex-col min-w-0">
-                      <span className="font-semibold text-[#d7e2ff] text-[11px] leading-[14px]">
+                      <span className="font-semibold text-[#d7e2ff] text-[11px] leading-[14px] tracking-[0.22px]">
                         ยืนยันเบอร์สี/เกรน
                       </span>
-                      <span className="text-[#8093bb] text-[10px] leading-[16px]">
+                      <span className="font-normal text-[#8093bb] text-[10px] leading-[22px] tracking-[0.07px]">
                         ตรงเกรดศิลปิน 100%
                       </span>
                     </div>
@@ -448,10 +489,10 @@ export function HomeScreen({
                   <div className="flex flex-1 gap-[8px] items-center min-w-0">
                     <img alt="" className="h-[10.5px] w-[18px] shrink-0" src="/assets/d8a9f.svg" />
                     <div className="flex flex-col min-w-0">
-                      <span className="font-bold text-[#d7e2ff] text-[11px] leading-[14px]">
+                      <span className="font-bold text-[#d7e2ff] text-[11px] leading-[14px] tracking-[0.22px]">
                         ไรเดอร์แพ็กพิเศษ
                       </span>
-                      <span className="text-[#8093bb] text-[10px] leading-[16px]">
+                      <span className="font-normal text-[#8093bb] text-[10px] leading-[22px] tracking-[0.07px]">
                         กันยับ กันแดด กันกระแทก
                       </span>
                     </div>
@@ -463,12 +504,12 @@ export function HomeScreen({
                 <button
                   type="button"
                   onClick={onOutOfScope}
-                  className="bg-[#5c8eff] flex gap-[8px] h-[48px] items-center justify-center rounded-[8px] shadow-[0px_4px_6px_-1px_rgba(0,0,0,0.1)] w-full cursor-pointer"
+                  className="bg-[#5c8eff] flex gap-[8px] h-[48px] items-center justify-center rounded-[8px] shadow-[0px_4px_6px_-1px_rgba(0,0,0,0.1),0px_2px_4px_-2px_rgba(0,0,0,0.1)] w-full cursor-pointer"
                 >
                   <span className="font-bold text-[16px] leading-[22px] text-white tracking-[-0.08px]">
                     ค้นหาวัสดุด่วนใกล้ฉัน
                   </span>
-                  <img alt="" className="h-[16.67px] w-[13.33px]" src="/assets/24bf6.svg" />
+                  <img alt="" className="h-[16.667px] w-[13.333px]" src="/assets/24bf6.svg" />
                 </button>
               </div>
             </div>
@@ -528,7 +569,7 @@ export function HomeScreen({
               <h2 className="font-semibold text-[18px] leading-[24px] tracking-[-0.18px] text-[#001637]">
                 สินค้าที่ดูล่าสุด
               </h2>
-              <p className="text-[11px] leading-[14px] tracking-[0.22px] text-[#5f5e5a]">
+              <p className="font-normal text-[11px] leading-[14px] tracking-[0.22px] text-[#5f5e5a]">
                 บันทึกพารามิเตอร์เพื่อการเทียบเคียงผลงาน
               </p>
             </div>
@@ -536,9 +577,9 @@ export function HomeScreen({
               type="button"
               aria-label="รีเฟรชสินค้าที่ดูล่าสุด"
               onClick={onOutOfScope}
-              className="h-[26.33px] w-[21.33px] flex items-center justify-center cursor-pointer"
+              className="h-[26.333px] w-[21.333px] flex items-center justify-center cursor-pointer"
             >
-              <img alt="" className="h-[26.33px] w-[21.33px]" src="/assets/5b28a.svg" />
+              <img alt="" className="h-[26.333px] w-[21.333px]" src="/assets/5b28a.svg" />
             </button>
           </div>
 
@@ -552,39 +593,41 @@ export function HomeScreen({
                     className="h-full w-full object-cover"
                     src="/assets/ef832.png"
                   />
-                  <span className="absolute bg-[#f9f9ff]/90 bottom-[4px] left-[4px] px-[6px] py-[1px] rounded-[4px] font-bold text-[9px] text-[#001637] uppercase">
+                  <span className="absolute bg-[#f9f9ff]/90 bottom-[4px] left-[4px] px-[6px] py-[2px] rounded-[4px] font-bold leading-[22px] text-[9px] tracking-[-0.225px] text-[#001637] uppercase">
                     COTTON
                   </span>
                 </div>
                 <div className="flex-1 flex flex-col justify-between min-w-0">
                   <div>
                     <div className="flex items-center justify-between gap-[4px]">
-                      <span className="font-medium text-[11px] leading-[14px] text-[#5f5e5a]">
+                      <span className="font-medium text-[11px] leading-[14px] tracking-[0.22px] text-[#5f5e5a]">
                         Arches France
                       </span>
-                      <span className="bg-[#ecfdf5] flex items-center gap-[4px] px-[6px] py-[2px] rounded-[4px] text-[11px] font-medium text-[#047857]">
+                      <span className="bg-[#ecfdf5] flex items-center gap-[4px] px-[6px] py-[2px] rounded-[4px] text-[11px] leading-[22px] tracking-[0.07px] font-medium text-[#047857]">
                         <span className="size-[6px] rounded-full bg-[#059669]" />
                         พร้อมส่ง
                       </span>
                     </div>
-                    <h3 className="font-bold text-[16px] leading-[22px] text-[#001637] mt-[2px]">
+                    <h3 className="font-bold text-[16px] leading-[22px] tracking-[-0.08px] text-[#001637]">
                       Arches Aquarelle 300 GSM
                     </h3>
-                    <p className="text-[12px] leading-[18px] text-[#5f5e5a]">
+                    <p className="text-[12px] leading-[18px] tracking-[0.12px] text-[#5f5e5a]">
                       Cold Pressed Rough Grain • แผ่นใหญ่ 56x76 ซม.
                     </p>
                   </div>
-                  <div className="flex items-center justify-between pt-[8px]">
+                  <div className="flex items-center justify-between pt-[4px]">
                     <div className="flex items-baseline gap-[4px]">
-                      <span className="font-bold text-[18px] leading-[24px] text-[#001637]">
+                      <span className="font-bold text-[18px] leading-[24px] tracking-[-0.18px] text-[#001637]">
                         ฿380
                       </span>
-                      <span className="text-[11px] text-[#5f5e5a]">/ แผ่น</span>
+                      <span className="text-[11px] leading-[14px] tracking-[0.22px] text-[#5f5e5a]">
+                        / แผ่น
+                      </span>
                     </div>
                     <button
                       type="button"
                       onClick={onOutOfScope}
-                      className="bg-[#5c8eff] px-[12px] py-[6px] rounded-[8px] font-semibold text-[13px] text-white cursor-pointer"
+                      className="bg-[#5c8eff] px-[12px] py-[6px] rounded-[8px] font-semibold text-[13px] leading-[22px] tracking-[0.07px] text-white cursor-pointer"
                     >
                       สั่งด่วน
                     </button>
@@ -597,19 +640,19 @@ export function HomeScreen({
                     <p className="font-bold text-[11px] leading-[14px] tracking-[0.88px] text-[#5f5e5a] uppercase">
                       GRAMMAGE
                     </p>
-                    <p className="font-bold text-[12px] leading-[16px] text-[#001637]">300 GSM</p>
+                    <p className="font-bold text-[12px] leading-[16px] tracking-[0.24px] text-[#001637]">300 GSM</p>
                   </div>
                   <div>
                     <p className="font-bold text-[11px] leading-[14px] tracking-[0.88px] text-[#5f5e5a] uppercase">
                       COMPOSITION
                     </p>
-                    <p className="font-bold text-[12px] leading-[16px] text-[#001637]">100% Rag</p>
+                    <p className="font-bold text-[12px] leading-[16px] tracking-[0.24px] text-[#001637]">100% Rag</p>
                   </div>
                   <div>
                     <p className="font-bold text-[11px] leading-[14px] tracking-[0.88px] text-[#5f5e5a] uppercase">
                       PH RESERVE
                     </p>
-                    <p className="font-bold text-[12px] leading-[16px] text-[#001637]">Acid-Free</p>
+                    <p className="font-bold text-[12px] leading-[16px] tracking-[0.24px] text-[#001637]">Acid-Free</p>
                   </div>
                 </div>
               </div>
@@ -626,36 +669,36 @@ export function HomeScreen({
                     className="h-full w-full object-cover"
                     src="/assets/c2d22.png"
                   />
-                  <span className="absolute bg-[#f9f9ff]/90 bottom-[4px] left-[4px] px-[6px] py-[1px] rounded-[4px] font-bold text-[9px] text-[#001637] uppercase">
+                  <span className="absolute bg-[#f9f9ff]/90 bottom-[4px] left-[4px] px-[6px] py-[2px] rounded-[4px] font-bold leading-[22px] text-[9px] tracking-[-0.225px] text-[#001637] uppercase">
                     PB29
                   </span>
                 </div>
                 <div className="flex-1 flex flex-col justify-between min-w-0">
                   <div>
                     <div className="flex items-center justify-between gap-[4px]">
-                      <span className="font-medium text-[11px] leading-[14px] text-[#5f5e5a]">
+                      <span className="font-medium text-[11px] leading-[14px] tracking-[0.22px] text-[#5f5e5a]">
                         Old Holland Classic
                       </span>
-                      <span className="bg-[#fffbeb] flex items-center gap-[4px] px-[6px] py-[2px] rounded-[4px] text-[11px] font-medium text-[#b45309]">
+                      <span className="bg-[#fffbeb] flex items-center gap-[4px] px-[6px] py-[2px] rounded-[4px] text-[11px] leading-[22px] tracking-[0.07px] font-medium text-[#b45309]">
                         <span className="size-[6px] rounded-full bg-[#f59e0b]" />
                         เหลือ 2 หลอด
                       </span>
                     </div>
-                    <h3 className="font-bold text-[16px] leading-[22px] text-[#001637] mt-[2px]">
+                    <h3 className="font-bold text-[16px] leading-[22px] tracking-[-0.08px] text-[#001637]">
                       French Ultramarine Extra
                     </h3>
-                    <p className="text-[12px] leading-[18px] text-[#5f5e5a]">
+                    <p className="text-[12px] leading-[18px] tracking-[0.12px] text-[#5f5e5a]">
                       Oil Color เกรดมาสเตอร์ • 40 ml
                     </p>
                   </div>
-                  <div className="flex items-center justify-between pt-[8px]">
-                    <span className="font-bold text-[18px] leading-[24px] text-[#001637]">
+                  <div className="flex items-center justify-between pt-[4px]">
+                    <span className="font-bold text-[18px] leading-[24px] tracking-[-0.18px] text-[#001637]">
                       ฿850
                     </span>
                     <button
                       type="button"
                       onClick={onOutOfScope}
-                      className="bg-[#5c8eff] px-[12px] py-[6px] rounded-[8px] font-semibold text-[13px] text-white cursor-pointer"
+                      className="bg-[#5c8eff] px-[12px] py-[6px] rounded-[8px] font-semibold text-[13px] leading-[22px] tracking-[0.07px] text-white cursor-pointer"
                     >
                       สั่งด่วน
                     </button>
@@ -668,19 +711,19 @@ export function HomeScreen({
                     <p className="font-bold text-[11px] leading-[14px] tracking-[0.88px] text-[#5f5e5a] uppercase">
                       PIGMENT
                     </p>
-                    <p className="font-bold text-[12px] leading-[16px] text-[#001637]">PB29 (Pure)</p>
+                    <p className="font-bold text-[12px] leading-[16px] tracking-[0.24px] text-[#001637]">PB29 (Pure)</p>
                   </div>
                   <div>
                     <p className="font-bold text-[11px] leading-[14px] tracking-[0.88px] text-[#5f5e5a] uppercase">
                       LIGHTFASTNESS
                     </p>
-                    <p className="font-bold text-[12px] leading-[16px] text-[#001637]">ASTM I (Max)</p>
+                    <p className="font-bold text-[12px] leading-[16px] tracking-[0.24px] text-[#001637]">ASTM I (Max)</p>
                   </div>
                   <div>
                     <p className="font-bold text-[11px] leading-[14px] tracking-[0.88px] text-[#5f5e5a] uppercase">
                       OPACITY
                     </p>
-                    <p className="font-bold text-[12px] leading-[16px] text-[#001637]">Semi-Opaque</p>
+                    <p className="font-bold text-[12px] leading-[16px] tracking-[0.24px] text-[#001637]">Semi-Opaque</p>
                   </div>
                 </div>
               </div>
@@ -712,32 +755,32 @@ export function HomeScreen({
             <div className="bg-white drop-shadow-[0px_1px_1px_rgba(0,0,0,0.05)] p-[16px] rounded-[12px] flex flex-col gap-[12px]">
               <div className="flex items-start justify-between">
                 <div className="flex gap-[12px] items-center">
-                  <div className="bg-[#ebeef7] rounded-[12px] size-[48px] flex items-center justify-center font-bold text-[18px] text-[#001637]">
+                  <div className="bg-[#ebeef7] rounded-[12px] size-[48px] flex items-center justify-center font-bold text-[18px] leading-[28px] tracking-[0.07px] text-[#001637]">
                     AS
                   </div>
                   <div>
                     <div className="flex items-center gap-[6px]">
-                      <h3 className="font-bold text-[16px] leading-[22px] text-[#001637]">
+                      <h3 className="font-bold text-[16px] leading-[22px] tracking-[-0.08px] text-[#001637]">
                         Atelier Siam Fine Arts
                       </h3>
-                      <img alt="" className="h-[14px] w-[14.67px]" src="/assets/07b57.svg" />
+                      <img alt="" className="h-[14px] w-[14.667px]" src="/assets/07b57.svg" />
                     </div>
-                    <p className="text-[12px] leading-[18px] text-[#5f5e5a]">
+                    <p className="text-[12px] leading-[18px] tracking-[0.12px] text-[#5f5e5a]">
                       แยกปทุมวัน • ถัดจากหอศิลป์ BACC
                     </p>
                   </div>
                 </div>
                 <div className="text-right">
-                  <p className="font-bold text-[12px] leading-[16px] text-[#001637]">800 ม.</p>
-                  <p className="font-medium text-[11px] leading-[14px] text-[#5f5e5a]">~15 นาที</p>
+                  <p className="font-bold text-[12px] leading-[16px] tracking-[0.24px] text-[#001637]">800 ม.</p>
+                  <p className="font-medium text-[11px] leading-[14px] tracking-[0.22px] text-[#5f5e5a]">~15 นาที</p>
                 </div>
               </div>
               <div className="flex items-center justify-between pt-[4px]">
                 <div className="flex gap-[8px] items-center flex-wrap">
-                  <span className="bg-[#e5e8f2] px-[8px] py-[2px] rounded-[4px] font-semibold text-[11px] leading-[20px] text-[#001637]">
+                  <span className="bg-[#e5e8f2] px-[8px] py-[2px] rounded-[4px] font-semibold text-[11px] leading-[22px] tracking-[0.07px] text-[#001637]">
                     กระดาษพิมพ์ & สีน้ำ
                   </span>
-                  <span className="bg-[#ecfdf5] flex items-center gap-[4px] px-[8px] py-[2px] rounded-[4px] text-[11px] leading-[20px] text-[#065f46]">
+                  <span className="bg-[#ecfdf5] flex items-center gap-[4px] px-[8px] py-[2px] rounded-[4px] text-[11px] leading-[22px] tracking-[0.07px] text-[#065f46]">
                     <span className="size-[6px] rounded-full bg-[#059669]" />
                     ตรวจสอบสต็อกแล้ว
                   </span>
@@ -745,10 +788,10 @@ export function HomeScreen({
                 <button
                   type="button"
                   onClick={onOutOfScope}
-                  className="flex items-center gap-[4px] font-bold text-[12px] text-[#001637] cursor-pointer shrink-0"
+                  className="flex items-center gap-[2px] font-bold text-[12px] leading-[18px] tracking-[0.12px] text-[#001637] cursor-pointer shrink-0"
                 >
                   <span>เข้าชมร้าน</span>
-                  <img alt="" className="h-[8px] w-[4.93px]" src="/assets/b04cc.svg" />
+                  <img alt="" className="h-[8px] w-[4.933px]" src="/assets/b04cc.svg" />
                 </button>
               </div>
             </div>
@@ -756,30 +799,30 @@ export function HomeScreen({
             <div className="bg-white drop-shadow-[0px_1px_1px_rgba(0,0,0,0.05)] p-[16px] rounded-[12px] flex flex-col gap-[12px]">
               <div className="flex items-start justify-between">
                 <div className="flex gap-[12px] items-center">
-                  <div className="bg-[#ebeef7] rounded-[12px] h-[48px] w-[44px] flex items-center justify-center font-bold text-[18px] text-[#001637]">
+                  <div className="bg-[#ebeef7] rounded-[12px] h-[48px] w-[42.44px] flex items-center justify-center font-bold text-[18px] leading-[28px] tracking-[0.07px] text-[#001637]">
                     CR
                   </div>
                   <div>
                     <div className="flex items-center gap-[6px]">
-                      <h3 className="font-bold text-[16px] leading-[22px] text-[#001637]">
+                      <h3 className="font-bold text-[16px] leading-[22px] tracking-[-0.08px] text-[#001637]">
                         Craft & Architecture Station
                       </h3>
-                      <img alt="" className="h-[14px] w-[14.67px]" src="/assets/07b57.svg" />
+                      <img alt="" className="h-[14px] w-[14.667px]" src="/assets/07b57.svg" />
                     </div>
-                    <p className="text-[12px] leading-[18px] text-[#5f5e5a]">สยามสแควร์ ซอย 1</p>
+                    <p className="text-[12px] leading-[18px] tracking-[0.12px] text-[#5f5e5a]">สยามสแควร์ ซอย 1</p>
                   </div>
                 </div>
                 <div className="text-right shrink-0">
-                  <p className="font-bold text-[12px] leading-[16px] text-[#001637]">1.2 กม.</p>
-                  <p className="font-medium text-[11px] leading-[14px] text-[#5f5e5a]">~25 นาที</p>
+                  <p className="font-bold text-[12px] leading-[16px] tracking-[0.24px] text-[#001637]">1.2 กม.</p>
+                  <p className="font-medium text-[11px] leading-[14px] tracking-[0.22px] text-[#5f5e5a]">~25 นาที</p>
                 </div>
               </div>
               <div className="flex items-center justify-between pt-[4px]">
                 <div className="flex gap-[8px] items-center flex-wrap">
-                  <span className="bg-[#e5e8f2] px-[8px] py-[2px] rounded-[4px] font-semibold text-[11px] leading-[20px] text-[#001637]">
+                  <span className="bg-[#e5e8f2] px-[8px] py-[2px] rounded-[4px] font-semibold text-[11px] leading-[22px] tracking-[0.07px] text-[#001637]">
                     โมเดล & งานดราฟต์
                   </span>
-                  <span className="bg-[#ecfdf5] flex items-center gap-[4px] px-[8px] py-[2px] rounded-[4px] text-[11px] leading-[20px] text-[#065f46]">
+                  <span className="bg-[#ecfdf5] flex items-center gap-[4px] px-[8px] py-[2px] rounded-[4px] text-[11px] leading-[22px] tracking-[0.07px] text-[#065f46]">
                     <span className="size-[6px] rounded-full bg-[#059669]" />
                     ตรวจสอบสต็อกแล้ว
                   </span>
@@ -787,10 +830,10 @@ export function HomeScreen({
                 <button
                   type="button"
                   onClick={onOutOfScope}
-                  className="flex items-center gap-[4px] font-bold text-[12px] text-[#001637] cursor-pointer shrink-0"
+                  className="flex items-center gap-[2px] font-bold text-[12px] leading-[18px] tracking-[0.12px] text-[#001637] cursor-pointer shrink-0"
                 >
                   <span>เข้าชมร้าน</span>
-                  <img alt="" className="h-[8px] w-[4.93px]" src="/assets/b04cc.svg" />
+                  <img alt="" className="h-[8px] w-[4.933px]" src="/assets/b04cc.svg" />
                 </button>
               </div>
             </div>
@@ -798,17 +841,17 @@ export function HomeScreen({
         </section>
 
         {/* Verification Standards & Atelier Guarantee */}
-        <section className="pt-[8px] w-full">
+        <section className="w-full">
           <div className="bg-[#e5e8f2] flex gap-[12px] items-center p-[16px] rounded-[12px] w-full">
             <div className="bg-white flex items-center justify-center rounded-full shrink-0 size-[40px]">
-              <img alt="" className="h-[15px] w-[15.05px]" src="/assets/e5e8a.svg" />
+              <img alt="" className="h-[15px] w-[15.048px]" src="/assets/e5e8a.svg" />
             </div>
             <div className="flex-1 min-w-0">
-              <p className="font-bold text-[13px] leading-[20px] text-[#001637]">
+              <p className="font-bold text-[13px] leading-[22px] tracking-[0.07px] text-[#001637]">
                 มาตรฐานตรวจสอบสเปกทางกายภาพ
               </p>
-              <p className="font-medium text-[11px] leading-[14px] text-[#5f5e5a]">
-                รายงานดัชนีเม็ดสี ทนแสง ASTM และอายุความยืดหยุ่นของกาวได้รับการรับรองจากแล็บศิลปะอนุรักษ์
+              <p className="font-medium text-[11px] leading-[14px] tracking-[0.22px] text-[#5f5e5a]">
+                รายงานดัชนีเม็ดสี ทนแสง ASTM และอายุความยืดหยุ่น ของกาวได้รับการรับรองจากแล็บศิลปะอนุรักษ์
               </p>
             </div>
           </div>

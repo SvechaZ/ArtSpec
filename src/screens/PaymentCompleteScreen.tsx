@@ -76,7 +76,7 @@ export function PaymentCompleteScreen({
           </h1>
 
           <p
-            className={`relative z-10 text-[13px] leading-[20px] text-[#5f5e5a] text-center transition-opacity duration-300 ${
+            className={`relative z-10 font-normal text-[13px] leading-[20px] text-[#5f5e5a] text-center transition-opacity duration-300 ${
               introDone ? 'opacity-100 animate-fade-up' : 'opacity-0'
             }`}
           >
@@ -92,20 +92,20 @@ export function PaymentCompleteScreen({
           >
             <h2 className="font-bold text-[15px] text-[#001637]">รายละเอียดการชำระเงิน</h2>
             <div className="flex items-center justify-between leading-[18px]">
-              <span className="text-[12px] text-[#5f5e5a]">เลขที่คำสั่งซื้อ</span>
+              <span className="font-normal text-[12px] text-[#5f5e5a]">เลขที่คำสั่งซื้อ</span>
               <span className="font-semibold text-[13px] text-[#001637]">#AS-8842</span>
             </div>
             <div className="flex items-center justify-between leading-[18px]">
-              <span className="text-[12px] text-[#5f5e5a]">ชำระผ่าน</span>
+              <span className="font-normal text-[12px] text-[#5f5e5a]">ชำระผ่าน</span>
               <span className="font-semibold text-[13px] text-[#001637]">พร้อมเพย์ (PromptPay)</span>
             </div>
             <div className="flex items-center justify-between leading-[18px]">
-              <span className="text-[12px] text-[#5f5e5a]">วันเวลา</span>
+              <span className="font-normal text-[12px] text-[#5f5e5a]">วันเวลา</span>
               <span className="font-semibold text-[13px] text-[#001637]">12 ม.ค. 2569 · 16:58</span>
             </div>
             <div className="bg-[#dde1ec] h-px w-full" />
             <div className="flex items-center justify-between leading-[18px]">
-              <span className="text-[12px] text-[#5f5e5a]">
+              <span className="font-normal text-[12px] text-[#5f5e5a]">
                 ร้านสมใจ สาขาประชาอุทิศ · {somjaiCount} ชิ้น
               </span>
               <span className="font-semibold text-[13px] text-[#001637]">
@@ -113,7 +113,7 @@ export function PaymentCompleteScreen({
               </span>
             </div>
             <div className="flex items-center justify-between leading-[18px]">
-              <span className="text-[12px] text-[#5f5e5a]">
+              <span className="font-normal text-[12px] text-[#5f5e5a]">
                 Atelier Paperie & Fine Supplies · {atelierCount} ชิ้น
               </span>
               <span className="font-semibold text-[13px] text-[#001637]">
@@ -121,12 +121,12 @@ export function PaymentCompleteScreen({
               </span>
             </div>
             <div className="flex items-center justify-between leading-[18px]">
-              <span className="text-[12px] text-[#5f5e5a]">ค่าจัดส่ง Multi-stop 2 ร้าน</span>
+              <span className="font-normal text-[12px] text-[#5f5e5a]">ค่าจัดส่ง Multi-stop 2 ร้าน</span>
               <span className="font-semibold text-[13px] text-[#001637]">฿{shippingFee}</span>
             </div>
             <div className="bg-[#dde1ec] h-px w-full" />
             <div className="flex items-center justify-between font-bold text-[#001637]">
-              <span className="text-[13px]">ยอดชำระทั้งหมด</span>
+              <span className="text-[13px] leading-[18px]">ยอดชำระทั้งหมด</span>
               <span className="text-[24px] leading-[32px]">฿{amount.toLocaleString()}</span>
             </div>
           </section>
@@ -135,23 +135,23 @@ export function PaymentCompleteScreen({
         {/* Status banners */}
         <div className="flex flex-col gap-[8px] px-[16px] w-full">
           <div className="bg-[#f0fdf4] border border-[#15803d] flex gap-[8px] items-start p-[12px] rounded-[12px] w-full">
-            <img alt="" className="size-[8px] mt-[5px] shrink-0" src="/assets/f7a0e.svg" />
+            <img alt="" className="size-[8px] shrink-0" src="/assets/f7a0e.svg" />
             <div className="flex flex-col gap-[2px]">
               <p className="font-bold text-[13px] leading-[18px] text-[#15803d]">
                 ร้านค้ายืนยันสต็อกแล้วทั้ง 2 ร้าน
               </p>
-              <p className="text-[12px] leading-[18px] text-[#5f5e5a]">
+              <p className="font-normal text-[12px] leading-[18px] text-[#5f5e5a]">
                 รวมส่งในครั้งเดียว · คาดว่าจะถึงภายใน ~45 นาที
               </p>
             </div>
           </div>
           <div className="bg-[#ebeef7] flex gap-[8px] items-start p-[12px] rounded-[12px] w-full">
-            <img alt="" className="size-[8px] mt-[5px] shrink-0" src="/assets/79b02.svg" />
+            <img alt="" className="size-[8px] shrink-0" src="/assets/79b02.svg" />
             <div className="flex flex-col gap-[2px]">
               <p className="font-bold text-[13px] leading-[18px] text-[#001637]">
                 โปรเจกต์: สีน้ำ Landscape 50×70 cm
               </p>
-              <p className="text-[12px] leading-[18px] text-[#5f5e5a]">
+              <p className="font-normal text-[12px] leading-[18px] text-[#5f5e5a]">
                 ครบ 3/3 สเปคที่ AI จัดลิสต์ไว้ให้ · ดูได้ใน &quot;คำขอของฉัน&quot;
               </p>
             </div>
@@ -160,7 +160,7 @@ export function PaymentCompleteScreen({
       </div>
 
       {/* Sticky Action Bar */}
-      <footer className="sticky bottom-0 z-30 bg-white border-t border-[#dde1ec] drop-shadow-[0px_-4px_8px_rgba(0,22,55,0.08)] flex flex-col gap-[8px] p-[16px] w-full">
+      <footer className="sticky bottom-0 z-30 bg-white border border-[#dde1ec] drop-shadow-[0px_-4px_8px_rgba(0,22,55,0.08)] flex flex-col gap-[8px] p-[16px] w-full">
         <button
           type="button"
           aria-label="ติดตามคำสั่งซื้อ #AS-8842"
