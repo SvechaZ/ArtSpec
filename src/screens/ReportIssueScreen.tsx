@@ -348,8 +348,8 @@ export function ReportIssueScreen({ onBack, onSubmitReport }: ReportIssueScreenP
         </div>
       </div>
 
-      {/* Sticky Submit CTA above BottomNav */}
-      <div className="sticky bottom-[64px] z-20 bg-white border-t border-[#dde1ec] drop-shadow-[0px_-4px_6px_rgba(0,22,55,0.1)] p-[16px] w-full">
+      {/* Sticky Submit CTA */}
+      <div className="sticky bottom-0 z-20 bg-white border-t border-[#dde1ec] drop-shadow-[0px_-4px_6px_rgba(0,22,55,0.1)] p-[16px] w-full">
         <button
           type="button"
           aria-label="ส่งเรื่องแจ้งปัญหา"

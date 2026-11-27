@@ -588,7 +588,7 @@ export function TrackOrderScreen({
 
       {/* Sticky Report Issue CTA in Delivered state */}
       {delivered && (
-        <div className="sticky bottom-[64px] z-20 bg-white border-t border-[#dde1ec] drop-shadow-[0px_-4px_6px_rgba(0,22,55,0.1)] p-[16px] w-full">
+        <div className="sticky bottom-0 z-20 bg-white border-t border-[#dde1ec] drop-shadow-[0px_-4px_6px_rgba(0,22,55,0.1)] p-[16px] w-full">
           <button
             type="button"
             aria-label="แจ้งปัญหาพัสดุ สเปคไม่ตรง"

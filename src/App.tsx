@@ -216,12 +216,12 @@ export function App() {
       : null;
 
   return (
-    <div className="min-h-screen w-full flex justify-center items-start bg-[#e9ecf5] md:py-[20px]">
-      <div className="relative w-full max-w-[390px] min-h-screen md:min-h-[844px] md:h-[844px] bg-[#f9f9ff] md:rounded-[28px] md:shadow-[0px_20px_60px_rgba(0,22,55,0.16)] md:border md:border-[#dde1ec] overflow-hidden flex flex-col">
+    <div className="h-dvh md:h-auto md:min-h-screen w-full flex justify-center items-start bg-[#e9ecf5] md:py-[20px]">
+      <div className="relative w-full max-w-[390px] h-dvh md:h-[844px] bg-[#f9f9ff] md:rounded-[28px] md:shadow-[0px_20px_60px_rgba(0,22,55,0.16)] md:border md:border-[#dde1ec] overflow-hidden flex flex-col">
         {/* Scrollable Screen Viewport */}
         <div
           ref={scrollContainerRef}
-          className="flex-1 overflow-y-auto overflow-x-hidden flex flex-col"
+          className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden flex flex-col no-scrollbar"
         >
           <div className="flex-1 flex flex-col">
             {screen === 'home' && (
@@ -355,10 +355,12 @@ export function App() {
             )}
           </div>
 
-          {bottomNavActive && (
-            <BottomNav active={bottomNavActive} onNavigate={navigateDirect} />
-          )}
         </div>
+        {bottomNavActive && (
+          <div className="shrink-0">
+            <BottomNav active={bottomNavActive} onNavigate={navigateDirect} />
+          </div>
+        )}
 
         {/* Shared Interstitial Page Loading Overlay */}
         {pageLoading && (
